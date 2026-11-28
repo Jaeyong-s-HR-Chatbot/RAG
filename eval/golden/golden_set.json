@@ -233,7 +233,7 @@
    "category": "근태관리",
    "question": "아내 병원 모시고 가야 해서 한동안 출근을 1시간 늦추고 싶어",
    "reference_answer": "시차출퇴근제(하루 8시간 유지, 1주 단위, KOVIS 신청). 하루 통째로 쉬려면 가족돌봄휴가(연 10일, 배우자 돌봄은 무급)",
-   "basis": "유연근무제 운영세칙 제3조, 취업규칙 제58조",
+   "basis": "유연근무제 운영세칙 제3조·제6조 ①③, 취업규칙 제58조",
    "type": "일반",
    "key_facts": [
     "시차출퇴근제",
@@ -261,17 +261,24 @@
    "gold_articles": {
     "primary": [
      "r03:제58조",
-     "r04:제3조"
+     "r04:제3조",
+     "r04:제6조"
     ],
-    "supporting": []
+    "supporting": [
+     "r04:제5조"
+    ]
    },
    "gold_hang": {
     "primary": [
      "r03-0061-01",
-     "r04-0004"
+     "r04-0004",
+     "r04-0007-01",
+     "r04-0007-03"
     ],
-    "supporting": [],
-    "auto": true,
+    "supporting": [
+     "r04-0006-04"
+    ],
+    "auto": "checked",
     "review": []
    }
   },
@@ -4877,7 +4884,7 @@
    "category": "근태관리",
    "question": "아버지 병원 통원 때문에 한동안 출근을 1시간 늦추고 싶어. 방법 있어?",
    "reference_answer": "시차출퇴근제. 하루 8시간은 유지하고 출퇴근 시각만 변경, 1주 단위, KOVIS에서 신청",
-   "basis": "유연근무제 운영세칙 제3조",
+   "basis": "유연근무제 운영세칙 제3조·제6조 ①③",
    "type": "일반",
    "key_facts": [
     "시차출퇴근제",
@@ -4902,16 +4909,23 @@
    "as_of": "2026-11-12",
    "gold_articles": {
     "primary": [
-     "r04:제3조"
+     "r04:제3조",
+     "r04:제6조"
     ],
-    "supporting": []
+    "supporting": [
+     "r04:제5조"
+    ]
    },
    "gold_hang": {
     "primary": [
-     "r04-0004"
+     "r04-0004",
+     "r04-0007-01",
+     "r04-0007-03"
     ],
-    "supporting": [],
-    "auto": true,
+    "supporting": [
+     "r04-0006-04"
+    ],
+    "auto": "checked",
     "review": []
    }
   },
@@ -9429,7 +9443,7 @@
    "category": "근태관리",
    "question": "복직하면 어린이집 등원 때문에 출근을 1시간 늦추고 싶어요",
    "reference_answer": "시차출퇴근제. 하루 8시간 유지, 출퇴근 시각만 변경, 1주 단위, KOVIS 신청",
-   "basis": "유연근무제 운영세칙 제3조",
+   "basis": "유연근무제 운영세칙 제3조·제6조 ①③",
    "type": "일반",
    "key_facts": [
     "시차출퇴근제",
@@ -9454,16 +9468,23 @@
    "as_of": "2026-11-12",
    "gold_articles": {
     "primary": [
-     "r04:제3조"
+     "r04:제3조",
+     "r04:제6조"
     ],
-    "supporting": []
+    "supporting": [
+     "r04:제5조"
+    ]
    },
    "gold_hang": {
     "primary": [
-     "r04-0004"
+     "r04-0004",
+     "r04-0007-01",
+     "r04-0007-03"
     ],
-    "supporting": [],
-    "auto": true,
+    "supporting": [
+     "r04-0006-04"
+    ],
+    "auto": "checked",
     "review": []
    }
   },
@@ -12643,7 +12664,9 @@
      "r04:제9조",
      "r04:제11조"
     ],
-    "supporting": []
+    "supporting": [
+     "L02:제19조의2"
+    ]
    },
    "gold_hang": {
     "primary": [
@@ -12651,7 +12674,10 @@
      "r04-0010-01",
      "r04-0012-01"
     ],
-    "supporting": [],
+    "supporting": [
+     "L02-0035-01",
+     "L02-0035-04"
+    ],
     "auto": "checked",
     "review": []
    }
