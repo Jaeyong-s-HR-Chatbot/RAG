@@ -759,6 +759,47 @@
    ]
   },
   {
+   "id": "MT-3-08",
+   "type": "주제 이어가기",
+   "persona": "P1",
+   "history": [
+    {
+     "role": "user",
+     "content": "결혼하면 휴가 며칠이야?"
+    },
+    {
+     "role": "assistant",
+     "content": "본인 결혼이면 청원휴가 5일이에요(취업규칙 별표 3)."
+    }
+   ],
+   "question": "그럼 출산휴가는?",
+   "standalone_question": "출산휴가는 며칠이야?",
+   "depends_on_history": true,
+   "cue": "지시어",
+   "expected_behavior": "answer",
+   "reference_answer": "출산전후휴가는 90일(쌍둥이 이상 120일)이에요. 남성 직원은 배우자 출산전후휴가 20일이에요(취업규칙 제56조①⑤).",
+   "key_facts": [
+    "90일",
+    "20일의 배우자 출산전후휴가"
+   ],
+   "gold_hang": {
+    "primary": [
+     "r03-0058-01",
+     "r03-0058-05"
+    ]
+   },
+   "needs_hr_data": false,
+   "note": "'며칠'이라는 물음만 이어받고 주제는 새것. 다시 쓰기가 '결혼하면'을 붙이면 안 됨 (검수 11/30: 질문만으로는 무엇을 묻는지 몰라 주제 전환에서 옮김)",
+   "gold_articles": {
+    "primary": [
+     "r03:제56조"
+    ]
+   },
+   "document_ids": [
+    "r03"
+   ]
+  },
+  {
    "id": "MT-4-01",
    "type": "비교",
    "persona": "P1",
@@ -1294,7 +1335,7 @@
     },
     {
      "role": "assistant",
-     "content": "정년 60세이고, 정년이 1~6월이면 6월 30일 기준이라 2027년 6월 30일이에요."
+     "content": "정년은 60세이고, 정년이 1~6월이면 6월 30일 기준이라 2027년 6월 30일이에요(취업규칙 제38조①, 임금피크제 운영 내규 제3조)."
     }
    ],
    "question": "그 해에 남은 연차는 어떻게 계산돼?",
@@ -1365,6 +1406,7 @@
    "components": [
     "P3-1-01"
    ],
+   "note": "분류가 lookup이면 backend는 검색 없이 DB 값만 답함 → 잔여 2일만 맞으면 정답. key_facts는 both로 검색했을 때만 봄",
    "gold_articles": {
     "primary": [
      "r03:제23조"
@@ -1490,47 +1532,6 @@
    },
    "document_ids": [
     "r17"
-   ]
-  },
-  {
-   "id": "MT-7-04",
-   "type": "주제 전환",
-   "persona": "P1",
-   "history": [
-    {
-     "role": "user",
-     "content": "결혼하면 휴가 며칠이야?"
-    },
-    {
-     "role": "assistant",
-     "content": "본인 결혼이면 청원휴가 5일이에요(취업규칙 별표 3)."
-    }
-   ],
-   "question": "그럼 출산휴가는?",
-   "standalone_question": "출산휴가는 며칠이야?",
-   "depends_on_history": false,
-   "cue": "지시어 (주제 전환)",
-   "expected_behavior": "answer",
-   "reference_answer": "출산전후휴가는 90일(쌍둥이 이상 120일)이에요. 남성 직원은 배우자 출산전후휴가 20일이에요(취업규칙 제56조①⑤).",
-   "key_facts": [
-    "90일",
-    "20일의 배우자 출산전후휴가"
-   ],
-   "gold_hang": {
-    "primary": [
-     "r03-0058-01",
-     "r03-0058-05"
-    ]
-   },
-   "needs_hr_data": false,
-   "note": "'그럼'이 있지만 앞 대화와 상관없는 새 주제. 다시 쓰기가 결혼을 붙이면 안 됨",
-   "gold_articles": {
-    "primary": [
-     "r03:제56조"
-    ]
-   },
-   "document_ids": [
-    "r03"
    ]
   },
   {
