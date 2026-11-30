@@ -1,0 +1,16 @@
+{
+ "items": 30,
+ "errors": 0,
+ "empty": [],
+ "refused": [
+  "P2-7-03"
+ ],
+ "model": "Qwen/Qwen3.5-27B-FP8",
+ "commits": {
+  "backend": "c98160e 2026-11-30 Merge pull request #39 from Jaeyong-s-HR-Chatbot/fix/classify-vllm",
+  "RAG": "e160241 2026-11-30 fix(colab): oracle_regen_30이 입력 파일 있는 PR 브랜치를 받게 (머지 후엔 main으로)"
+ },
+ "prompt_chunks": 9,
+ "oracle_file": "oracle_30_full_context.jsonl",
+ "seconds": 34
+}
