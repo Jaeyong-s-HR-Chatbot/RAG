@@ -39,7 +39,9 @@ SPLIT_PATH = GOLDEN_DIR / "splits.json"
 RUNS_DIR = GOLDEN_DIR / "runs"
 CORPUS_FILES = [REPO / "DB" / "data" / "regs" / "chunks.jsonl", REPO / "DB" / "data" / "laws" / "chunks.jsonl"]
 MERGED_CORPUS = GOLDEN_DIR / "cache" / "all_chunks.jsonl"
-PERSONAS_PATH = REPO / "DB" / "data" / "meta" / "demo_personas.json"
+# 골든셋 페르소나 → 로그인 사번 (P1 E1634 · P2 E1033 · P3 E1768, 기밀문서 C1~C6). eval/golden/build_personas.py 가 만듦
+# (예전엔 DB demo_personas.json 을 읽어서 P1~P3 이 시연용 다른 직원으로 로그인됐음)
+PERSONAS_PATH = GOLDEN_DIR / "personas.json"
 
 DEV_RATIO = 0.32            # 250문항 중 약 80
 KEY_FACT_PASS = 0.8         # 최종 정답 기준: key_facts 포함 비율
@@ -171,7 +173,7 @@ def cmd_retrieval(a):
 def _personas() -> dict:
     if not PERSONAS_PATH.exists():
         return {}
-    return {p["key"]: p for p in json.loads(PERSONAS_PATH.read_text(encoding="utf-8"))}
+    return {p["key"]: p for p in json.loads(PERSONAS_PATH.read_text(encoding="utf-8"))["personas"]}
 
 
 def cmd_generate(a):

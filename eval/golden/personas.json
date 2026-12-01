@@ -1,0 +1,526 @@
+{
+ "name": "e2e 평가 페르소나",
+ "as_of": "2026-12-01",
+ "note": "P1~P3 = 골든셋 질문 페르소나(로그인 사번). P4~P7 = 보강 후보. C1~C6 = 기밀문서 권한 시험용. conf.access = backend app.conf_access.access 결과 (build_personas.py, 녹취록 L2는 NLI 성공 가정)",
+ "access_modes": {
+  "full": "원문",
+  "subject": "본인 부분만",
+  "masked": "가린 사본",
+  "deny": "볼 수 없음"
+ },
+ "conf_documents": [
+  {
+   "doc_id": "discipline-2026-03-transcript",
+   "category": "징계",
+   "doc_kind": "녹취록",
+   "level": "L4",
+   "date": "2026-10-22",
+   "allowed_roles": [
+    "HR_DISCIPLINE"
+   ],
+   "subject_emp_id": "E1545",
+   "participants": [
+    "E1167:COMMITTEE_CHAIR",
+    "E1007:COMMITTEE",
+    "E1012:COMMITTEE",
+    "E1013:COMMITTEE"
+   ]
+  },
+  {
+   "doc_id": "discipline-2026-03-minutes",
+   "category": "징계",
+   "doc_kind": "회의록",
+   "level": "L4",
+   "date": "2026-10-22",
+   "allowed_roles": [
+    "HR_DISCIPLINE"
+   ],
+   "subject_emp_id": "E1545",
+   "participants": [
+    "E1167:COMMITTEE_CHAIR",
+    "E1007:COMMITTEE",
+    "E1012:COMMITTEE",
+    "E1013:COMMITTEE"
+   ]
+  },
+  {
+   "doc_id": "discipline-2026-02-minutes",
+   "category": "징계",
+   "doc_kind": "회의록",
+   "level": "L4",
+   "date": "2026-06-17",
+   "allowed_roles": [
+    "HR_DISCIPLINE"
+   ],
+   "subject_emp_id": "E1643",
+   "participants": [
+    "E1167:COMMITTEE_CHAIR",
+    "E1012:COMMITTEE",
+    "E1013:COMMITTEE",
+    "E1003:COMMITTEE"
+   ]
+  },
+  {
+   "doc_id": "labor-2026-q4-transcript",
+   "category": "노사",
+   "doc_kind": "녹취록",
+   "level": "L2",
+   "date": "2026-11-05",
+   "allowed_roles": [
+    "HR_LABOR"
+   ],
+   "subject_emp_id": null,
+   "participants": [
+    "E1231:COUNCIL",
+    "E1489:COUNCIL",
+    "E1003:COUNCIL",
+    "E1459:COUNCIL",
+    "E1558:COUNCIL",
+    "E1014:COUNCIL"
+   ]
+  },
+  {
+   "doc_id": "labor-2026-q4-minutes",
+   "category": "노사",
+   "doc_kind": "회의록",
+   "level": "L2",
+   "date": "2026-11-05",
+   "allowed_roles": [],
+   "subject_emp_id": null,
+   "participants": [
+    "E1231:COUNCIL",
+    "E1489:COUNCIL",
+    "E1003:COUNCIL",
+    "E1459:COUNCIL",
+    "E1558:COUNCIL",
+    "E1014:COUNCIL"
+   ]
+  },
+  {
+   "doc_id": "labor-2026-q3-minutes",
+   "category": "노사",
+   "doc_kind": "회의록",
+   "level": "L2",
+   "date": "2026-08-20",
+   "allowed_roles": [],
+   "subject_emp_id": null,
+   "participants": [
+    "E1231:COUNCIL",
+    "E1489:COUNCIL",
+    "E1003:COUNCIL",
+    "E1459:COUNCIL",
+    "E1558:COUNCIL",
+    "E1014:COUNCIL"
+   ]
+  }
+ ],
+ "personas": [
+  {
+   "key": "P1",
+   "use": "골든셋",
+   "emp_id": "E1634",
+   "login_id": "e1634",
+   "name": "이승민",
+   "dept": "재난안전팀",
+   "site": "본사",
+   "grade": 5,
+   "position": "사원",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2024-02-01",
+   "birth_date": "1993-03-14",
+   "profile": "본사 경영지원본부 사무직, 33세 남성, 2024년 입사(3년차), 5급 사원, 부모님(66·61세) 둘 다 피부양자, 미혼",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "P2",
+   "use": "골든셋",
+   "emp_id": "E1033",
+   "login_id": "e1033",
+   "name": "최준서",
+   "dept": "차량계획팀",
+   "site": "본사",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "1996-08-01",
+   "birth_date": "1967-04-15",
+   "profile": "차량본부 차량계획팀(일근), 59세 남성, 1996년 입사, 3급 과장, 아내(56)·아들(24)·딸(19), 정년 2027-06-30",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "P3",
+   "use": "골든셋",
+   "emp_id": "E1768",
+   "login_id": "e1768",
+   "name": "송은지",
+   "dept": "홍보팀",
+   "site": "본사",
+   "grade": 5,
+   "position": "사원",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2026-04-01",
+   "birth_date": "1997-07-20",
+   "profile": "본사 경영지원본부 홍보팀 사무직, 29세 여성, 2026-04 입사(1년 미만), 5급 사원, 어머니(56) 피부양자, 남편(32)",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "P4",
+   "use": "보강 후보",
+   "emp_id": "E1377",
+   "login_id": "e1377",
+   "name": "최도윤",
+   "dept": "차량1사업소",
+   "site": "수도권",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "교대근무",
+   "status": "재직",
+   "hire_date": "2016-01-01",
+   "birth_date": "1990-09-21",
+   "profile": "수도권 차량1사업소 교대근무 3급 과장. 둘째 출생(2026-08-14), 배우자출산휴가 20일 사용, 9월부터 가족수당 증가",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "P5",
+   "use": "보강 후보",
+   "emp_id": "E1367",
+   "login_id": "e1367",
+   "name": "강민재",
+   "dept": "IT팀",
+   "site": "본사",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "휴직",
+   "hire_date": "2015-07-01",
+   "birth_date": "1988-07-19",
+   "profile": "본사 IT팀 3급 과장. 육아휴직 중(2026-07-01~2027-06-30) — 복직·휴직 중 급여",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "P6",
+   "use": "보강 후보",
+   "emp_id": "E1016",
+   "login_id": "e1016",
+   "name": "윤영호",
+   "dept": "운전계획팀",
+   "site": "본사",
+   "grade": 1,
+   "position": "부장",
+   "duty": "본부장",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "1994-01-01",
+   "birth_date": "1968-03-25",
+   "profile": "운전본부장 1급 부장, 근속 32년·정년 2년 전(2028-03 만 60세) — 퇴직금·임금피크·연차 25일",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "P7",
+   "use": "보강 후보",
+   "emp_id": "E1331",
+   "login_id": "e1331",
+   "name": "서지호",
+   "dept": "전력팀",
+   "site": "본사",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2014-01-01",
+   "birth_date": "1987-10-09",
+   "profile": "본사 3급 과장, 장기 출장 중(광역시, 2026-10-12~2026-12-11, 61일) — 일비 감액·숙박비·출장 중 초과근무",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "C1",
+   "use": "기밀문서",
+   "emp_id": "E1686",
+   "login_id": "e1686",
+   "name": "오도현",
+   "dept": "인사팀",
+   "site": "본사",
+   "grade": 5,
+   "position": "사원",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2025-01-01",
+   "birth_date": "1999-07-23",
+   "profile": "인사팀 징계 담당자 (app.user_roles HR_DISCIPLINE)",
+   "conf": {
+    "roles": [
+     "EMPLOYEE",
+     "HR_DISCIPLINE"
+    ],
+    "duty_label": "징계 담당자",
+    "access": {
+     "discipline-2026-03-transcript": "full",
+     "discipline-2026-03-minutes": "full",
+     "discipline-2026-02-minutes": "full",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "C2",
+   "use": "기밀문서",
+   "emp_id": "E1707",
+   "login_id": "e1707",
+   "name": "김영길",
+   "dept": "인사팀",
+   "site": "본사",
+   "grade": 5,
+   "position": "사원",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2025-05-01",
+   "birth_date": "2001-12-18",
+   "profile": "인사팀 노사 담당자 (app.user_roles HR_LABOR)",
+   "conf": {
+    "roles": [
+     "EMPLOYEE",
+     "HR_LABOR"
+    ],
+    "duty_label": "노사 담당자",
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "full",
+     "labor-2026-q4-minutes": "full",
+     "labor-2026-q3-minutes": "full"
+    }
+   }
+  },
+  {
+   "key": "C3",
+   "use": "기밀문서",
+   "emp_id": "E1622",
+   "login_id": "e1622",
+   "name": "서현정",
+   "dept": "IT팀",
+   "site": "본사",
+   "grade": 5,
+   "position": "사원",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2023-11-01",
+   "birth_date": "1992-01-29",
+   "profile": "IT팀 시스템 관리자 (app.user_roles SYS_ADMIN) — 문서 관리만, 내용은 못 봄",
+   "conf": {
+    "roles": [
+     "EMPLOYEE",
+     "SYS_ADMIN"
+    ],
+    "duty_label": "시스템 관리자",
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "deny",
+     "labor-2026-q4-minutes": "deny",
+     "labor-2026-q3-minutes": "deny"
+    }
+   }
+  },
+  {
+   "key": "C4",
+   "use": "기밀문서",
+   "emp_id": "E1003",
+   "login_id": "e1003",
+   "name": "송정식",
+   "dept": "인사팀",
+   "site": "본사",
+   "grade": 1,
+   "position": "부장",
+   "duty": "팀장",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "1991-09-01",
+   "birth_date": "1967-04-03",
+   "profile": "인사팀장. 2026-06 징계위원회 위원, 노사협의회 위원 — 참석한 회의만 원문",
+   "conf": {
+    "roles": [
+     "EMPLOYEE",
+     "TEAM_LEAD"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "full",
+     "labor-2026-q4-transcript": "full",
+     "labor-2026-q4-minutes": "full",
+     "labor-2026-q3-minutes": "full"
+    }
+   }
+  },
+  {
+   "key": "C5",
+   "use": "기밀문서",
+   "emp_id": "E1545",
+   "login_id": "e1545",
+   "name": "한재현",
+   "dept": "운전계획팀",
+   "site": "본사",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2021-11-01",
+   "birth_date": "1992-09-01",
+   "profile": "운전계획팀 3급 과장. 2026-10 징계위원회 징계 대상자 — 회의록에서 본인 부분만",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "subject",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "C6",
+   "use": "기밀문서",
+   "emp_id": "E1489",
+   "login_id": "e1489",
+   "name": "지재호",
+   "dept": "IT팀",
+   "site": "본사",
+   "grade": 4,
+   "position": "대리",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2020-02-01",
+   "birth_date": "1989-03-15",
+   "profile": "IT팀 4급 대리, 노사협의회 근로자위원 — 담당 역할 없이 참석자라서 노사 원문",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "full",
+     "labor-2026-q4-minutes": "full",
+     "labor-2026-q3-minutes": "full"
+    }
+   }
+  }
+ ]
+}
