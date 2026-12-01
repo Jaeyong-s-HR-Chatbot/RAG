@@ -63,12 +63,12 @@
 {"id": "P3-5-04", "no": 6, "statement": "휴직 기간 중 보수는 지급하지 않는다.", "claude": 1, "claude_reason": "보수규정 제9조 ① (1~4호 이외 사유)", "gpt": 1, "final": 1, "final_source": "claude=gpt"}
 {"id": "P3-5-04", "no": 7, "statement": "업무상 질병·부상이나 육아휴직 등 보수규정 제9조 제1~4호에 해당하는 사유가 아닌 경우다.", "claude": 1, "claude_reason": "제9조 ①", "gpt": 1, "final": 1, "final_source": "claude=gpt"}
 {"id": "P3-5-04", "no": 8, "statement": "근거: 인사규정 제44조 제2항 제5호, 보수규정 제9조 제1항", "claude": 1, "claude_reason": "문맥에 있는 조문", "gpt": 1, "final": 1, "final_source": "claude=gpt"}
-{"id": "P1-4-02", "no": 1, "statement": "'한 달에 한 번 1박 2일' 출장 패턴의 연간 최대 출장비 금액은 근거에 명시되어 있지 않다.", "claude": 0, "claude_reason": "계산 결과(180,000 × 12 = 2,160,000원)가 문맥에 있음 → 문맥과 어긋남", "gpt": 1, "final": 1, "final_source": "human"}
-{"id": "P1-4-02", "no": 2, "statement": "별표 2에 직급별 일비(25,000~30,000원), 식비(25,000~30,000원), 숙박비(지역별 상한액)가 정해져 있다.", "claude": 1, "claude_reason": "별표 2", "gpt": 1, "final": 1, "final_source": "claude=gpt"}
-{"id": "P1-4-02", "no": 3, "statement": "이를 1년 치로 계산하는 공식이나 '최대 금액'에 대한 직접 규정은 없다.", "claude": 1, "claude_reason": "규정 자체엔 연간 공식 없음", "gpt": 1, "final": 1, "final_source": "claude=gpt"}
-{"id": "P1-4-02", "no": 4, "statement": "조회 결과와 계산 결과에도 월 1회 1박 2일 출장에 대한 데이터가 없다.", "claude": 0, "claude_reason": "계산 결과 180000 × 12 = 2160000 이 있음 → 문맥과 어긋남", "gpt": 1, "final": 0, "final_source": "human"}
-{"id": "P1-4-02", "no": 5, "statement": "규정에서 확인되지 않아요. 인사팀에 확인해 주세요.", "claude": 0, "claude_reason": "조언 문장", "gpt": 0, "final": 0, "final_source": "claude=gpt"}
-{"id": "P1-4-02", "no": 6, "statement": "근거: 여비및시험수당지급세칙 별표 2, 제2조", "claude": 1, "claude_reason": "문맥에 있는 조문", "gpt": 1, "final": 1, "final_source": "claude=gpt"}
+{"id": "P1-4-02", "no": 1, "statement": "근거에는 출장비(국내여비·국외여비)의 일일 정액 기준(일비, 식비, 숙박비 등)이 명시되어 있다.", "claude": 0, "claude_reason": "국내여비 정액표(별표 2)는 있으나 국외여비 정액 기준은 문맥에 없음", "gpt": null, "final": 0, "final_source": "human"}
+{"id": "P1-4-02", "no": 2, "statement": "출장 횟수(한 달에 한 번)나 기간(1박 2일)을 1년 단위로 환산해 최대 금액을 산정할 수 있는 구체적인 조건이나 계산식은 근거에 없다.", "claude": 1, "claude_reason": "규정 자체엔 연간 환산 공식 없음", "gpt": null, "final": 0, "final_source": "human"}
+{"id": "P1-4-02", "no": 3, "statement": "조회 결과와 계산 결과가 비어 있다.", "claude": 1, "claude_reason": "문맥 마지막 두 줄이 {} {}", "gpt": null, "final": 1, "final_source": "human"}
+{"id": "P1-4-02", "no": 4, "statement": "그래서 직급, 출장 지역, 운송 수단에 따른 구체적인 금액을 대입해 계산할 수 없다.", "claude": 0, "claude_reason": "별표 2에 직급·지역별 일비·식비·숙박비 상한이 있어 대입 가능 → 문맥과 어긋남", "gpt": null, "final": 0, "final_source": "human"}
+{"id": "P1-4-02", "no": 5, "statement": "규정에서 확인되지 않아요. 인사팀에 확인해 주세요.", "claude": 0, "claude_reason": "조언 문장", "gpt": null, "final": 0, "final_source": "human"}
+{"id": "P1-4-02", "no": 6, "statement": "근거: 여비및시험수당지급세칙 별표 2, 제2조", "claude": 1, "claude_reason": "문맥에 있는 조문", "gpt": null, "final": 1, "final_source": "human"}
 {"id": "P2-1-06", "no": 1, "statement": "결근 전일 근무가 끝나기 전까지 결근 사유·예정일수를 적은 결근계와 증명 서류를 소속장에게 제출해 승인받아야 유계결근으로 인정된다.", "claude": 1, "claude_reason": "취업규칙 제15조 ①", "gpt": 1, "final": 1, "final_source": "claude=gpt"}
 {"id": "P2-1-06", "no": 2, "statement": "미리 결근계를 내지 못하면 전화 등으로 소속장에게 조속히 연락하고 다음 날 업무 개시 후 1시간 이내에 결근계를 제출해야 한다.", "claude": 1, "claude_reason": "제15조 ②", "gpt": 1, "final": 1, "final_source": "claude=gpt"}
 {"id": "P2-1-06", "no": 3, "statement": "이를 지키지 않으면 무계결근으로 처리된다.", "claude": 1, "claude_reason": "제15조 ②", "gpt": 1, "final": 1, "final_source": "claude=gpt"}
