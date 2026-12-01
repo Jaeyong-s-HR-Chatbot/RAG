@@ -6012,18 +6012,21 @@
    "persona": "P1",
    "category": "출장",
    "question": "한 달에 한 번 1박 2일이면 1년 출장비가 최대 얼마예요?",
-   "reference_answer": "18만 × 12 = 216만원",
-   "basis": "여비 및 시험수당 지급세칙 별표 2",
+   "reference_answer": "직급·지역에 따라 달라요. 직원 최대는 2급 이상·서울 기준 1회 22만(일비 3만×2 + 식비 3만×2 + 숙박비 상한 10만) × 12 = 264만원. 3급 이하·광역시면 18만 × 12 = 216만원. 업무형편·성수기 등 부득이하면 숙박비를 30%까지 더 받을 수 있음(제7조)",
+   "basis": "여비 및 시험수당 지급세칙 별표 2, 제7조",
    "type": "일반",
    "key_facts": [
-    "216만원"
+    "264만원",
+    "직급·지역에 따라 다름"
    ],
    "must_not_include": [],
    "gold_chunks": {
     "primary": [
      "r05-0027"
     ],
-    "supporting": []
+    "supporting": [
+     "r05-0009"
+    ]
    },
    "document_ids": [
     "r05"
@@ -6031,24 +6034,28 @@
    "needs_hr_data": false,
    "expected_hr_tables": [],
    "calculation": {
-    "expr": "180000 * 12",
-    "answer": 2160000,
+    "expr": "220000 * 12",
+    "answer": 2640000,
     "unit": "원"
    },
    "uncertain": false,
    "multi_hop": false,
-   "as_of": "2026-11-12",
+   "as_of": "2026-12-01",
    "gold_articles": {
     "primary": [
      "r05:별표 2"
     ],
-    "supporting": []
+    "supporting": [
+     "r05:제7조"
+    ]
    },
    "gold_hang": {
     "primary": [
      "r05-0027"
     ],
-    "supporting": [],
+    "supporting": [
+     "r05-0009"
+    ],
     "auto": true,
     "review": []
    }
