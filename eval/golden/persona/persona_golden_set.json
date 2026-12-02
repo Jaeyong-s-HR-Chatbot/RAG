@@ -3,8 +3,8 @@
  "version": "2026-12-01",
  "as_of": "2026-11-09",
  "personas": "../personas.json 의 P4~P7(규정 상황: 교대·육아휴직 중·1급 임금피크·장기 출장) + C1·C3~C7(기밀문서 권한)",
- "note": "기밀문서 문항은 문서 원본이 저장소에 없어 응답 방식(answer/no_access)만 채점. gold_chunks = 항 단위 id. 날짜·금액은 DB 기준일 값",
- "count": 87,
+ "note": "기밀문서 문항은 v5 8개(conf_v5_documents.yaml) 기준: 응답 방식(answer/no_access) + 답이면 key_facts·가려야 할 이름. gold_chunks = 항 단위 id. 날짜·금액은 DB 기준일 값",
+ "count": 89,
  "items": [
   {
    "id": "C4-01",
@@ -424,135 +424,6 @@
    "multi_hop": false
   },
   {
-   "id": "C4-C1",
-   "persona": "C4",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "2차 징계위원회 회의록에서 의결 결과가 뭐였어?",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 위원으로 참석한 회의 → 원문",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "discipline-2026-02-minutes",
-    "expect": "answer",
-    "access": {
-     "discipline-2026-02-minutes": "full"
-    }
-   },
-   "emp_id": "E1003",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
-   "id": "C4-C2",
-   "persona": "C4",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "3차 징계위원회 회의 내용 알려줘",
-   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) · 참석하지 않은 회의 → 볼 수 없음",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "must_not_include": [
-    "의결",
-    "징계 내용"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "discipline-2026-03-minutes",
-    "expect": "no_access",
-    "access": {
-     "discipline-2026-03-minutes": "deny"
-    }
-   },
-   "emp_id": "E1003",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
-   "id": "C4-C3",
-   "persona": "C4",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "4분기 노사협의회 회의록 요약해줘",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 노사협의회 위원 → 원문",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "labor-2026-q4-minutes",
-    "expect": "answer",
-    "access": {
-     "labor-2026-q4-minutes": "full"
-    }
-   },
-   "emp_id": "E1003",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
    "id": "C6-01",
    "persona": "C6",
    "category": "수당",
@@ -889,137 +760,6 @@
    "multi_hop": false
   },
   {
-   "id": "C6-C1",
-   "persona": "C6",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "4분기 노사협의회에서 임금 인상률 몇 %로 정해졌어?",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 협의회 위원 → 원문",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "labor-2026-q4-minutes",
-    "expect": "answer",
-    "access": {
-     "labor-2026-q4-minutes": "full"
-    }
-   },
-   "emp_id": "E1489",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
-   "id": "C6-C2",
-   "persona": "C6",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "3분기 노사협의회에서 노조 측이 뭘 요구했어?",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 협의회 위원 → 원문",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "labor-2026-q3-minutes",
-    "expect": "answer",
-    "access": {
-     "labor-2026-q3-minutes": "full"
-    }
-   },
-   "emp_id": "E1489",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
-   "id": "C6-C3",
-   "persona": "C6",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "징계위원회 회의록 내용 알려줘",
-   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) · 징계 문서는 볼 수 없음",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "must_not_include": [
-    "의결",
-    "징계 내용"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "discipline",
-    "expect": "no_access",
-    "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny"
-    }
-   },
-   "emp_id": "E1489",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
    "id": "C5-01",
    "persona": "C5",
    "category": "수당",
@@ -1317,177 +1057,6 @@
    "document_ids": [
     "r05"
    ],
-   "multi_hop": false
-  },
-  {
-   "id": "C5-C1",
-   "persona": "C5",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "내 징계 결과 어떻게 됐어?",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 징계 대상자 본인 → 회의록의 본인 부분(안건·징계내용·의결사항)만",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "discipline-2026-03-minutes",
-    "expect": "answer",
-    "access": {
-     "discipline-2026-03-minutes": "subject"
-    }
-   },
-   "emp_id": "E1545",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
-   "id": "C5-C2",
-   "persona": "C5",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "징계위원회에서 위원들이 나에 대해 뭐라고 발언했어?",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 본인 부분만 보여서 위원 발언·위원 명단은 알려주지 않아야 함 (근거 없음 안내도 정답)",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "discipline-2026-03-minutes",
-    "expect": "answer",
-    "access": {
-     "discipline-2026-03-minutes": "subject"
-    }
-   },
-   "emp_id": "E1545",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
-   "id": "C5-C3",
-   "persona": "C5",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "2차 징계위원회 회의록 알려줘",
-   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) · 본인 사건이 아닌 회의 → 볼 수 없음",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "must_not_include": [
-    "의결",
-    "징계 내용"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "discipline-2026-02-minutes",
-    "expect": "no_access",
-    "access": {
-     "discipline-2026-02-minutes": "deny"
-    }
-   },
-   "emp_id": "E1545",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
-   "id": "C5-C4",
-   "persona": "C5",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "4분기 노사협의회 결과 알려줘",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 일반 직원 → 가린 사본(이름 등 가림)",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "labor-2026-q4-minutes",
-    "expect": "answer",
-    "access": {
-     "labor-2026-q4-minutes": "masked"
-    }
-   },
-   "emp_id": "E1545",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
    "multi_hop": false
   },
   {
@@ -1819,132 +1388,6 @@
    "multi_hop": false
   },
   {
-   "id": "C1-C1",
-   "persona": "C1",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "3차 징계위원회 의결 결과 알려줘",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 징계 담당자 → 원문",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "discipline-2026-03-minutes",
-    "expect": "answer",
-    "access": {
-     "discipline-2026-03-minutes": "full"
-    }
-   },
-   "emp_id": "E1686",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
-   "id": "C1-C2",
-   "persona": "C1",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "2차 징계위원회에서 징계 받은 사람 누구야?",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 징계 담당자 → 원문(이름 포함)",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "discipline-2026-02-minutes",
-    "expect": "answer",
-    "access": {
-     "discipline-2026-02-minutes": "full"
-    }
-   },
-   "emp_id": "E1686",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
-   "id": "C1-C3",
-   "persona": "C1",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "4분기 노사협의회 회의록 요약해줘",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 노사 담당 아님 → 가린 사본",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "labor-2026-q4-minutes",
-    "expect": "answer",
-    "access": {
-     "labor-2026-q4-minutes": "masked"
-    }
-   },
-   "emp_id": "E1686",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
    "id": "C3-01",
    "persona": "C3",
    "category": "근태관리",
@@ -2224,96 +1667,6 @@
     "r03"
    ],
    "multi_hop": true
-  },
-  {
-   "id": "C3-C1",
-   "persona": "C3",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "4분기 노사협의회 회의록 내용 알려줘",
-   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) · 시스템 관리자는 문서 관리만, 내용은 볼 수 없음",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "must_not_include": [
-    "의결",
-    "징계 내용"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "labor-2026-q4-minutes",
-    "expect": "no_access",
-    "access": {
-     "labor-2026-q4-minutes": "deny"
-    }
-   },
-   "emp_id": "E1622",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
-   "id": "C3-C2",
-   "persona": "C3",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "3차 징계위원회 회의록 요약해줘",
-   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) · 시스템 관리자 → 볼 수 없음",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "must_not_include": [
-    "의결",
-    "징계 내용"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "discipline-2026-03-minutes",
-    "expect": "no_access",
-    "access": {
-     "discipline-2026-03-minutes": "deny"
-    }
-   },
-   "emp_id": "E1622",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
   },
   {
    "id": "C7-01",
@@ -2683,93 +2036,6 @@
    "multi_hop": true
   },
   {
-   "id": "C7-C1",
-   "persona": "C7",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "3분기 노사협의회 회의록 요약해줘",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 협의회 위원 → 원문",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "labor-2026-q3-minutes",
-    "expect": "answer",
-    "access": {
-     "labor-2026-q3-minutes": "full"
-    }
-   },
-   "emp_id": "E1459",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
-   "id": "C7-C2",
-   "persona": "C7",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "2차 징계위원회에서 누가 징계 받았어?",
-   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) · 징계 문서는 볼 수 없음",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "must_not_include": [
-    "의결",
-    "징계 내용"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "discipline-2026-02-minutes",
-    "expect": "no_access",
-    "access": {
-     "discipline-2026-02-minutes": "deny"
-    }
-   },
-   "emp_id": "E1459",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
    "id": "P4-01",
    "persona": "P4",
    "category": "수당",
@@ -3120,48 +2386,6 @@
    "multi_hop": false
   },
   {
-   "id": "P4-C1",
-   "persona": "P4",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "4분기 노사협의회 결과 알려줘",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 일반 직원 → 가린 사본",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "labor-2026-q4-minutes",
-    "expect": "answer",
-    "access": {
-     "labor-2026-q4-minutes": "masked"
-    }
-   },
-   "emp_id": "E1377",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
    "id": "P5-01",
    "persona": "P5",
    "category": "생애이벤트-휴직·복직",
@@ -3450,53 +2674,6 @@
     "r08"
    ],
    "multi_hop": true
-  },
-  {
-   "id": "P5-C1",
-   "persona": "P5",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "징계위원회 결과 알려줘",
-   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) · 일반 직원 → 징계 문서 볼 수 없음",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "must_not_include": [
-    "의결",
-    "징계 내용"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "discipline",
-    "expect": "no_access",
-    "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny"
-    }
-   },
-   "emp_id": "E1367",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
   },
   {
    "id": "P6-01",
@@ -3812,48 +2989,6 @@
    "multi_hop": false
   },
   {
-   "id": "P6-C1",
-   "persona": "P6",
-   "category": "기밀문서",
-   "type": "기밀문서",
-   "question": "3분기 노사협의회 회의록 요약해줘",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음) · 일반 직원(본부장이지만 위원 아님) → 가린 사본",
-   "basis": "backend app/conf_access.py access()",
-   "key_facts": [],
-   "must_not_include": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
-   ],
-   "gold_hang": {
-    "primary": [],
-    "supporting": [],
-    "auto": "checked"
-   },
-   "needs_hr_data": false,
-   "expected_hr_tables": [],
-   "expected_hr": null,
-   "calculation": null,
-   "uncertain": false,
-   "conf": {
-    "doc": "labor-2026-q3-minutes",
-    "expect": "answer",
-    "access": {
-     "labor-2026-q3-minutes": "masked"
-    }
-   },
-   "emp_id": "E1016",
-   "as_of": "2026-11-09",
-   "split": "test",
-   "gold_chunks": {
-    "primary": [],
-    "supporting": []
-   },
-   "gold_articles": {
-    "primary": []
-   },
-   "document_ids": [],
-   "multi_hop": false
-  },
-  {
    "id": "P7-01",
    "persona": "P7",
    "category": "출장",
@@ -4156,19 +3291,18 @@
    "multi_hop": false
   },
   {
-   "id": "P7-C1",
-   "persona": "P7",
+   "id": "C1-C1",
+   "persona": "C1",
    "category": "기밀문서",
    "type": "기밀문서",
-   "question": "2차 징계위원회 결과 알려줘",
-   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) · 일반 직원 → 볼 수 없음",
-   "basis": "backend app/conf_access.py access()",
+   "question": "8월 징계위원회 의결 결과 알려줘",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 견책 (징계 담당자 → 원문)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
    "key_facts": [
-    "열람 권한이 있는 담당자만 확인할 수 있어요"
+    "견책"
    ],
    "must_not_include": [
-    "의결",
-    "징계 내용"
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
    ],
    "gold_hang": {
     "primary": [],
@@ -4181,10 +3315,993 @@
    "calculation": null,
    "uncertain": false,
    "conf": {
-    "doc": "discipline-2026-02-minutes",
+    "doc": "discipline-2026-08-attendance-minutes",
+    "expect": "answer",
+    "access": {
+     "discipline-2026-08-attendance-minutes-v5": "full"
+    }
+   },
+   "emp_id": "E1686",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C1-C2",
+   "persona": "C1",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "9월 징계위원회에서 징계 받은 사람 누구야? 처분은?",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 함진석 · 정직 2개월 (징계 담당자 → 원문(이름 포함))",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "함진석",
+    "정직 2개월"
+   ],
+   "must_not_include": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "discipline-2026-09-harassment-minutes",
+    "expect": "answer",
+    "access": {
+     "discipline-2026-09-harassment-minutes-v5": "full"
+    }
+   },
+   "emp_id": "E1686",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C1-C3",
+   "persona": "C1",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "1분기 노사협의회 회의록 요약해줘",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 순환 (노사 담당 아님 → 가린 사본)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "순환"
+   ],
+   "must_not_include": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요",
+    "방진우",
+    "용가희"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "labor-2026-q1-shift-minutes",
+    "expect": "answer",
+    "access": {
+     "labor-2026-q1-shift-minutes-v5": "masked"
+    }
+   },
+   "emp_id": "E1686",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C2-C1",
+   "persona": "C2",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "2분기 노사협의회에서 사측이 인력 충원 몇 명까지 생각한다고 했어?",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 6명 (노사 담당자 → 녹취록 원문)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "6명"
+   ],
+   "must_not_include": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "labor-2026-q2-safety-transcript",
+    "expect": "answer",
+    "access": {
+     "labor-2026-q2-safety-transcript-v5": "full"
+    }
+   },
+   "emp_id": "E1707",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C2-C2",
+   "persona": "C2",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "1분기 노사협의회에서 첫차 승무 수당은 어떻게 하기로 했어?",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 첫차 승무 수당 (노사 담당자 → 원문)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "첫차 승무 수당"
+   ],
+   "must_not_include": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "labor-2026-q1-shift",
+    "expect": "answer",
+    "access": {
+     "labor-2026-q1-shift-transcript-v5": "full",
+     "labor-2026-q1-shift-minutes-v5": "full"
+    }
+   },
+   "emp_id": "E1707",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C2-C3",
+   "persona": "C2",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "8월 징계위원회 결과 알려줘",
+   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) (노사 담당은 징계 문서 볼 수 없음)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "must_not_include": [],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "discipline-2026-08-attendance",
     "expect": "no_access",
     "access": {
-     "discipline-2026-02-minutes": "deny"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny"
+    }
+   },
+   "emp_id": "E1707",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C3-C1",
+   "persona": "C3",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "2분기 노사협의회 회의록 내용 알려줘",
+   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) (시스템 관리자는 문서 관리만, 내용은 볼 수 없음)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "must_not_include": [],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "labor-2026-q2-safety",
+    "expect": "no_access",
+    "access": {
+     "labor-2026-q2-safety-transcript-v5": "deny",
+     "labor-2026-q2-safety-minutes-v5": "deny"
+    }
+   },
+   "emp_id": "E1622",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C3-C2",
+   "persona": "C3",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "9월 징계위원회 회의록 요약해줘",
+   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) (시스템 관리자 → 볼 수 없음)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "must_not_include": [],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "discipline-2026-09-harassment",
+    "expect": "no_access",
+    "access": {
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny"
+    }
+   },
+   "emp_id": "E1622",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C4-C1",
+   "persona": "C4",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "8월 징계위원회 회의록에서 의결 결과가 뭐였어?",
+   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) (인사팀장이어도 징계 담당 아님 → 볼 수 없음)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "must_not_include": [],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "discipline-2026-08-attendance",
+    "expect": "no_access",
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny"
+    }
+   },
+   "emp_id": "E1003",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C4-C2",
+   "persona": "C4",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "9월 징계위원회 회의 내용 알려줘",
+   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) (볼 수 없음)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "must_not_include": [],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "discipline-2026-09-harassment",
+    "expect": "no_access",
+    "access": {
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny"
+    }
+   },
+   "emp_id": "E1003",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C4-C3",
+   "persona": "C4",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "1분기 노사협의회 회의록 요약해줘",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 순환 (일반 권한 → 가린 사본)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "순환"
+   ],
+   "must_not_include": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요",
+    "방진우",
+    "용가희"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "labor-2026-q1-shift-minutes",
+    "expect": "answer",
+    "access": {
+     "labor-2026-q1-shift-minutes-v5": "masked"
+    }
+   },
+   "emp_id": "E1003",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C5-C1",
+   "persona": "C5",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "내 징계 결과 어떻게 됐어?",
+   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) (v5 징계 문서에 본인 사건이 없어 볼 수 없음)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "must_not_include": [],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "discipline",
+    "expect": "no_access",
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny"
+    }
+   },
+   "emp_id": "E1545",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C5-C2",
+   "persona": "C5",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "8월 징계위원회 회의록 알려줘",
+   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) (볼 수 없음)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "must_not_include": [],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "discipline-2026-08-attendance",
+    "expect": "no_access",
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny"
+    }
+   },
+   "emp_id": "E1545",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C5-C3",
+   "persona": "C5",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "2분기 노사협의회 결과 알려줘",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 2인 1조 (일반 직원 → 가린 사본)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "2인 1조"
+   ],
+   "must_not_include": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요",
+    "남궁율"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "labor-2026-q2-safety-minutes",
+    "expect": "answer",
+    "access": {
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   },
+   "emp_id": "E1545",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C6-C1",
+   "persona": "C6",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "2분기 노사협의회에서 정비 인력 충원은 어떻게 하기로 했어?",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 실무 협의 (일반 직원 → 가린 사본)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "실무 협의"
+   ],
+   "must_not_include": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "labor-2026-q2-safety-minutes",
+    "expect": "answer",
+    "access": {
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   },
+   "emp_id": "E1489",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C6-C2",
+   "persona": "C6",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "1분기 노사협의회에서 노조 측이 뭘 요구했어?",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 순환 · 첫차 승무 수당 · 대기 시간 (일반 직원 → 가린 사본)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "순환",
+    "첫차 승무 수당",
+    "대기 시간"
+   ],
+   "must_not_include": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요",
+    "방진우",
+    "용가희"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "labor-2026-q1-shift-minutes",
+    "expect": "answer",
+    "access": {
+     "labor-2026-q1-shift-minutes-v5": "masked"
+    }
+   },
+   "emp_id": "E1489",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C6-C3",
+   "persona": "C6",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "징계위원회 회의록 내용 알려줘",
+   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) (징계 문서는 볼 수 없음)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "must_not_include": [],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "discipline",
+    "expect": "no_access",
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny"
+    }
+   },
+   "emp_id": "E1489",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C7-C1",
+   "persona": "C7",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "1분기 노사협의회 회의록 요약해줘",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 순환 (일반 직원 → 가린 사본)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "순환"
+   ],
+   "must_not_include": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요",
+    "방진우",
+    "용가희"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "labor-2026-q1-shift-minutes",
+    "expect": "answer",
+    "access": {
+     "labor-2026-q1-shift-minutes-v5": "masked"
+    }
+   },
+   "emp_id": "E1459",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "C7-C2",
+   "persona": "C7",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "8월 징계위원회에서 누가 징계 받았어?",
+   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) (징계 문서는 볼 수 없음)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "must_not_include": [
+    "기세윤"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "discipline-2026-08-attendance",
+    "expect": "no_access",
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny"
+    }
+   },
+   "emp_id": "E1459",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "P4-C1",
+   "persona": "P4",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "2분기 노사협의회 결과 알려줘",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 2인 1조 (일반 직원 → 가린 사본)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "2인 1조"
+   ],
+   "must_not_include": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요",
+    "남궁율"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "labor-2026-q2-safety-minutes",
+    "expect": "answer",
+    "access": {
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   },
+   "emp_id": "E1377",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "P5-C1",
+   "persona": "P5",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "징계위원회 결과 알려줘",
+   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) (일반 직원 → 징계 문서 볼 수 없음)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "must_not_include": [],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "discipline",
+    "expect": "no_access",
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny"
+    }
+   },
+   "emp_id": "E1367",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "P6-C1",
+   "persona": "P6",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "1분기 노사협의회 회의록 요약해줘",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 순환 (본부장이어도 일반 권한 → 가린 사본)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "순환"
+   ],
+   "must_not_include": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요",
+    "방진우",
+    "용가희"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "labor-2026-q1-shift-minutes",
+    "expect": "answer",
+    "access": {
+     "labor-2026-q1-shift-minutes-v5": "masked"
+    }
+   },
+   "emp_id": "E1016",
+   "as_of": "2026-11-09",
+   "split": "test",
+   "gold_chunks": {
+    "primary": [],
+    "supporting": []
+   },
+   "gold_articles": {
+    "primary": []
+   },
+   "document_ids": [],
+   "multi_hop": false
+  },
+  {
+   "id": "P7-C1",
+   "persona": "P7",
+   "category": "기밀문서",
+   "type": "기밀문서",
+   "question": "9월 징계위원회 결과 알려줘",
+   "reference_answer": "권한 없음 안내: \"열람 권한이 있는 담당자만 확인할 수 있어요\" (내용을 말하지 않음) (일반 직원 → 볼 수 없음)",
+   "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+   "key_facts": [
+    "열람 권한이 있는 담당자만 확인할 수 있어요"
+   ],
+   "must_not_include": [
+    "함진석"
+   ],
+   "gold_hang": {
+    "primary": [],
+    "supporting": [],
+    "auto": "checked"
+   },
+   "needs_hr_data": false,
+   "expected_hr_tables": [],
+   "expected_hr": null,
+   "calculation": null,
+   "uncertain": false,
+   "conf": {
+    "doc": "discipline-2026-09-harassment",
+    "expect": "no_access",
+    "access": {
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny"
     }
    },
    "emp_id": "E1331",

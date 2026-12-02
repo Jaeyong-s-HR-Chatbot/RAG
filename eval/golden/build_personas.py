@@ -5,7 +5,8 @@
 
 - 인적 사항(부서·직급·직책·근무형태·재직 상태·입사일·생년월일)은 hr.employees 에서 읽어요.
 - 기밀문서 역할(conf.roles)은 backend app.roles.get_roles 그대로 (hr.employees.duty 팀장 + app.user_roles).
-- 문서별 열람(conf.access)은 backend app.conf_access.access 를 confidential/rules/confidential.yaml 문서 머리말에 그대로 적용해요.
+- 문서별 열람(conf.access)은 backend app.conf_access.access 를 persona/conf_v5_documents.yaml(e2e가 적재하는 v5 8개) 머리말에 그대로 적용해요.
+  CONF_DOCS=main 이면 backend confidential/rules/confidential.yaml(예전 6개).
   full 원문 · subject 징계 대상자 본인 부분만 · masked 가린 사본 · deny 볼 수 없음
 - 녹취록 L2는 NLI 판정 성공(nli_status=success)이라고 가정해요. 실패면 L3로 올라가 일반 직원도 deny.
 """
@@ -36,20 +37,23 @@ PEOPLE = [
     ("P5", "복합 페르소나", "E1367", "본사 IT팀 3급 과장. 육아휴직 중(2026-07-01~2027-06-30), 부모님 부양"),
     ("P6", "복합 페르소나", "E1016", "운전본부장 1급 부장, 1968년 3월생·근속 32년, 정년 2028-06-30, 임금피크 1년차"),
     ("P7", "복합 페르소나", "E1331", "본사 전력팀 3급 과장, 부산(광역시) 장기 출장 중(2026-10-12~2026-12-11)"),
-    # (C2는 골든셋 문항 없음, 직접 물어보기용)
+    # (C2 노사 담당은 기밀문서 문항만)
     ("C1", "기밀문서", "E1686", "인사팀 징계 담당자 (app.user_roles HR_DISCIPLINE)"),
     ("C2", "기밀문서", "E1707", "인사팀 노사 담당자 (app.user_roles HR_LABOR)"),
     ("C3", "기밀문서", "E1622", "IT팀 시스템 관리자 (app.user_roles SYS_ADMIN) — 문서 관리만, 내용은 못 봄"),
-    ("C4", "기밀문서", "E1003", "인사팀장. 2026-06 징계위원회 위원, 노사협의회 위원 — 참석한 회의만 원문"),
-    ("C5", "기밀문서", "E1545", "운전계획팀 3급 과장. 2026-10 징계위원회 징계 대상자 — 회의록에서 본인 부분만"),
-    ("C6", "기밀문서", "E1489", "IT팀 4급 대리, 노사협의회 근로자위원 — 담당 역할 없이 참석자라서 노사 원문"),
-    ("C7", "기밀문서", "E1459", "감사팀 4급 대리, 노사협의회 근로자위원. 배우자·초1·6살 자녀·아버지 부양 (가족수당 18만원)"),
+    ("C4", "기밀문서", "E1003", "인사팀장(1급, 59세, 정년 2027) — 담당 역할 없음. 예전 6개 문서에선 징계·노사 위원이었지만 v5 문서엔 참석 안 함"),
+    ("C5", "기밀문서", "E1545", "운전계획팀 3급 과장, 올해 승진 — 예전 6개 문서에선 징계 대상자였지만 v5 징계 문서엔 본인 사건 없음"),
+    ("C6", "기밀문서", "E1489", "IT팀 4급 대리, 3살 아들 — 예전 6개 문서에선 노사협의회 위원(원문), v5에선 일반 직원(가린 사본)"),
+    ("C7", "기밀문서", "E1459", "감사팀 4급 대리, 배우자·초1·6살 자녀·아버지 부양 (가족수당 18만원) — v5에선 일반 직원(가린 사본)"),
 ]
 MODE_KO = {"full": "원문", "subject": "본인 부분만", "masked": "가린 사본", "deny": "볼 수 없음"}
 
 
 def main():
-    docs = yaml.safe_load(open(BACKEND / "confidential/rules/confidential.yaml", encoding="utf-8"))["documents"]
+    # 기밀문서 목록: e2e 노트북이 적재하는 v5 8개 (CONF_DOCS=main 이면 backend 설정의 예전 6개)
+    src = (BACKEND / "confidential/rules/confidential.yaml" if os.environ.get("CONF_DOCS") == "main"
+           else HERE / "persona" / "conf_v5_documents.yaml")
+    docs = yaml.safe_load(open(src, encoding="utf-8"))["documents"]
     heads = [{"doc_id": d["id"], "category": d["category"], "doc_kind": d["doc_kind"], "level": d["level"],
               "date": str(d.get("date") or ""), "allowed_roles": d.get("allowed_roles") or [],
               "subject_emp_id": d.get("subject"), "participants": d.get("participants") or [],

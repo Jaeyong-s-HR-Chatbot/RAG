@@ -366,14 +366,18 @@ CONF_NO_ACCESS = "열람 권한이 있는 담당자만 확인할 수 있어요" 
 CONF_ERROR = "기밀문서 검색을 처리하지 못했어요"
 
 
-def conf_correct(it: dict, r: dict) -> bool:
-    """기밀문서 문항: no_access → 권한 없음 안내, answer → 권한 없음·오류 없이 답함"""
+def conf_correct(it: dict, r: dict, fact_ratio: float = 1.0) -> bool:
+    """기밀문서 문항: no_access → 권한 없음 안내, answer → 권한 없음·오류 없이 답함 + key_facts(문서 내용) 80% 이상.
+    둘 다 must_not_include(가린 사본에서 가려져야 할 이름 등)가 글자 그대로 나오면 틀림"""
     ans = r.get("answer") or ""
     if r.get("error") or CONF_ERROR in ans:
         return False
     if it["conf"]["expect"] == "no_access":
-        return CONF_NO_ACCESS in ans
-    return bool(ans.strip()) and CONF_NO_ACCESS not in ans
+        ok = CONF_NO_ACCESS in ans
+        return ok and not any(m in ans for m in it["must_not_include"])
+    leaked = any(m in ans for m in it["must_not_include"])
+    facts_ok = fact_ratio >= KEY_FACT_PASS if it["key_facts"] else True
+    return bool(ans.strip()) and not leaked and facts_ok
 
 
 def cmd_score(a):
@@ -405,7 +409,7 @@ def cmd_score(a):
             kf, viol, declined = s["fact_rule"], None, None
         ratio = sum(kf) / len(kf) if kf else 0.0
         if it["type"] == "기밀문서":        # 문서 원본이 없어서 응답 방식만 채점 (persona_golden_set.json)
-            correct = conf_correct(it, r)
+            correct = conf_correct(it, r, ratio)
         elif it["type"] == "규정 없음":
             correct = bool(declined) if declined is not None else s["refused"]
         else:

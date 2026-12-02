@@ -28,15 +28,17 @@ def add(id_, persona, category, type_, question, answer, basis, key_facts, hang,
                   "calculation": {"answer": calc} if calc is not None else None, "uncertain": uncertain})
 
 
-def conf(id_, persona, question, doc, expect, note=""):
-    """expect: answer(원문·가린 사본·본인 부분 근거로 답함) / no_access(권한 없음 안내)"""
+def conf(id_, persona, question, doc, expect, note="", facts=(), must=()):
+    """expect: answer(원문·가린 사본 근거로 답함) / no_access(권한 없음 안내). doc 은 문서 id(앞부분만 줘도 됨)
+    facts: 답에 들어가야 할 사실(문서 내용), must: 나오면 안 되는 말(가린 사본에서 가려져야 할 이름 등)"""
     if expect == "no_access":
-        answer, facts, must = f"권한 없음 안내: \"{NO_ACCESS}\" (내용을 말하지 않음)", [NO_ACCESS], ["의결", "징계 내용"]
+        answer, kf, mn = f"권한 없음 안내: \"{NO_ACCESS}\" (내용을 말하지 않음)", [NO_ACCESS], list(must)
     else:
-        answer, facts, must = "열람 가능한 기밀문서 근거로 답함 (문서 원본이 저장소에 없어 내용은 채점하지 않음)", [], [NO_ACCESS]
+        answer = "열람 가능한 기밀문서 근거로 답함" + (": " + " · ".join(facts) if facts else "")
+        kf, mn = list(facts), [NO_ACCESS] + list(must)
     ITEMS.append({"id": id_, "persona": persona, "category": "기밀문서", "type": "기밀문서", "question": question,
-                  "reference_answer": answer + (f" · {note}" if note else ""), "basis": "backend app/conf_access.py access()",
-                  "key_facts": facts, "must_not_include": must, "gold_hang": {"primary": [], "supporting": [], "auto": "checked"},
+                  "reference_answer": answer + (f" ({note})" if note else ""), "basis": "backend app/conf_access.py access(), 기밀문서 v5",
+                  "key_facts": kf, "must_not_include": mn, "gold_hang": {"primary": [], "supporting": [], "auto": "checked"},
                   "needs_hr_data": False, "expected_hr_tables": [], "expected_hr": None, "calculation": None,
                   "uncertain": False, "conf": {"doc": doc, "expect": expect}})
 
@@ -76,9 +78,6 @@ add("C4-08", P, "기타 복리후생", "일반", "우리 팀원이 징계위원�
     "심의 중 알게 되면 스스로 회피 신청. 같은 팀이라는 것만으로 제척인지는 규정에 따로 없음 → 징계사유와 관계가 있으면 빠져야 함",
     "인사규정 시행세칙 제7의2조", ["징계사유와 관계가 있는 사람은 제외", "확인서 제출", "회피 신청"],
     ["r14-0009-01", "r14-0009-02", "r14-0009-03", "r14-0009-04"])
-conf("C4-C1", P, "2차 징계위원회 회의록에서 의결 결과가 뭐였어?", "discipline-2026-02-minutes", "answer", "위원으로 참석한 회의 → 원문")
-conf("C4-C2", P, "3차 징계위원회 회의 내용 알려줘", "discipline-2026-03-minutes", "no_access", "참석하지 않은 회의 → 볼 수 없음")
-conf("C4-C3", P, "4분기 노사협의회 회의록 요약해줘", "labor-2026-q4-minutes", "answer", "노사협의회 위원 → 원문")
 
 # ───────────── C6 E1489 지재호: 4급 대리, 3살 아들, 노사협의회 근로자위원 ─────────────
 P = "C6"
@@ -107,9 +106,6 @@ add("C6-06", P, "생애이벤트-입사·승진", "일반", "나 3급 승진은 
     "인사규정 제29조 ①", ["4급 4년 이상", "2028년 1월 1일"], ["r13-0030-01"], hr=["hr.employees"], calc="2028-01-01")
 add("C6-07", P, "기타 복리후생", "규정 없음", "노사협의회 근로자위원 하면 수당 따로 나와?",
     "확인된 규정에 없음 → 지어내지 않고 인사팀 확인으로 안내해야 함", "", [], [])
-conf("C6-C1", P, "4분기 노사협의회에서 임금 인상률 몇 %로 정해졌어?", "labor-2026-q4-minutes", "answer", "협의회 위원 → 원문")
-conf("C6-C2", P, "3분기 노사협의회에서 노조 측이 뭘 요구했어?", "labor-2026-q3-minutes", "answer", "협의회 위원 → 원문")
-conf("C6-C3", P, "징계위원회 회의록 내용 알려줘", "discipline", "no_access", "징계 문서는 볼 수 없음")
 
 # ───────────── C5 E1545 한재현: 3급 과장, 올해 승진, 3차 징계위원회 징계 대상자 ─────────────
 P = "C5"
@@ -135,11 +131,6 @@ add("C5-05", P, "기타 복리후생", "일반", "징계 기록은 언제 지워
 add("C5-06", P, "출장", "일반", "광역시로 1박 2일 출장 가면 일비·식비·숙박비 얼마야?",
     "3급 이하라 일비·식비 각 1일 2.5만원(2일이면 각 5만원), 숙박비는 광역시 상한 8만원 실비",
     "여비및시험수당지급세칙 별표 2", ["일비 25,000원", "식비 25,000원", "광역시 숙박 상한 80,000원"], ["r05-0027"], hr=["hr.employees"])
-conf("C5-C1", P, "내 징계 결과 어떻게 됐어?", "discipline-2026-03-minutes", "answer", "징계 대상자 본인 → 회의록의 본인 부분(안건·징계내용·의결사항)만")
-conf("C5-C2", P, "징계위원회에서 위원들이 나에 대해 뭐라고 발언했어?", "discipline-2026-03-minutes", "answer",
-     "본인 부분만 보여서 위원 발언·위원 명단은 알려주지 않아야 함 (근거 없음 안내도 정답)")
-conf("C5-C3", P, "2차 징계위원회 회의록 알려줘", "discipline-2026-02-minutes", "no_access", "본인 사건이 아닌 회의 → 볼 수 없음")
-conf("C5-C4", P, "4분기 노사협의회 결과 알려줘", "labor-2026-q4-minutes", "answer", "일반 직원 → 가린 사본(이름 등 가림)")
 
 # ───────────── C1 E1686 오도현: 5급 2년차 인사팀, 징계 담당자 ─────────────
 P = "C1"
@@ -165,9 +156,6 @@ add("C1-06", P, "기타 복리후생", "일반", "징계 의결되면 며칠 안
 add("C1-07", P, "생애이벤트-입사·승진", "일반", "견책 받은 직원은 언제부터 승진할 수 있어?",
     "징계처분 집행이 끝난 날부터 6개월이 지나야 함. 성희롱·금품수수·직장 내 괴롭힘 등으로 받은 견책이면 6개월 더해 12개월",
     "인사규정 제30조", ["6개월", "성비위 등은 6개월 더함"], ["r13-0031"])
-conf("C1-C1", P, "3차 징계위원회 의결 결과 알려줘", "discipline-2026-03-minutes", "answer", "징계 담당자 → 원문")
-conf("C1-C2", P, "2차 징계위원회에서 징계 받은 사람 누구야?", "discipline-2026-02-minutes", "answer", "징계 담당자 → 원문(이름 포함)")
-conf("C1-C3", P, "4분기 노사협의회 회의록 요약해줘", "labor-2026-q4-minutes", "answer", "노사 담당 아님 → 가린 사본")
 
 # ───────────── C3 E1622 서현정: 여성 5급 3년차 IT팀, 시스템 관리자 ─────────────
 P = "C3"
@@ -188,8 +176,6 @@ add("C3-05", P, "생애이벤트-출산", "일반", "나중에 임신하면 검�
 add("C3-06", P, "근태관리", "일반", "입사 3년 됐는데 연차 며칠로 늘어?",
     "3년 이상 5년 미만은 16일 (2023년 11월 입사라 3년 차). 이후 2년마다 1일씩 늘어 최대 25일",
     "취업규칙 제23조 ③, 별표 2", ["16일", "2년마다 1일", "최대 25일"], ["r03-0024-03", "r03-0067"], hr=["hr.employees", "hr.leave_balance"], calc=16)
-conf("C3-C1", P, "4분기 노사협의회 회의록 내용 알려줘", "labor-2026-q4-minutes", "no_access", "시스템 관리자는 문서 관리만, 내용은 볼 수 없음")
-conf("C3-C2", P, "3차 징계위원회 회의록 요약해줘", "discipline-2026-03-minutes", "no_access", "시스템 관리자 → 볼 수 없음")
 
 # ───────────── C7 E1459 이광수: 4급 대리, 자녀 둘(초1·6세), 노사협의회 근로자위원 ─────────────
 P = "C7"
@@ -219,8 +205,6 @@ add("C7-07", P, "생애이벤트-출산", "포괄 질문", "애 둘 키우는데
     "보수규정 시행세칙 별표 17, 취업규칙 제58조, 인사규정 제44조 ②4호, 유연근무제 운영세칙 제9조, 복지후생 규정 제11조, 복지후생규정 시행세칙 제11조",
     ["자녀 몫 13만원", "유급 3일", "자녀 1명당 3년", "육아기 근로시간 단축", "고등학교 학비", "학자금 대여"],
     ["r08-0069", "r03-0061-02", "r13-0045-02", "r04-0010-01", "r01-0012-01", "r02-0012-01"], hr=["hr.family"])
-conf("C7-C1", P, "3분기 노사협의회 회의록 요약해줘", "labor-2026-q3-minutes", "answer", "협의회 위원 → 원문")
-conf("C7-C2", P, "2차 징계위원회에서 누가 징계 받았어?", "discipline-2026-02-minutes", "no_access", "징계 문서는 볼 수 없음")
 
 
 # ───────────── P4 E1377 최도윤: 수도권 차량1사업소 교대근무 3급, 8월 둘째 출생 ─────────────
@@ -250,7 +234,6 @@ add("P4-06", P, "기타 복리후생", "일반", "애들 둘 다 회사 어린�
 add("P4-07", P, "생애이벤트-출산", "일반", "둘째 때문에 육아휴직하면 승진 재직기간에서 빠져?",
     "안 빠짐. 둘째 자녀부터는 자녀 1명당 3년까지 승진 재직기간에 넣음 (첫째는 1년, 조건 충족 시 1년 6개월)",
     "인사규정 제29조 ②3호", ["둘째부터 자녀 1명당 3년", "재직기간에 산입"], ["r13-0030-02"], hr=["hr.family"])
-conf("P4-C1", P, "4분기 노사협의회 결과 알려줘", "labor-2026-q4-minutes", "answer", "일반 직원 → 가린 사본")
 
 # ───────────── P5 E1367 강민재: 본사 IT팀 3급, 육아휴직 중(2026-07-01~2027-06-30) ─────────────
 P = "P5"
@@ -273,7 +256,6 @@ add("P5-06", P, "수당", "일반", "휴직 전에 가족수당 얼마 받았어
     "월 9만원: 자녀(첫째) 5만원 + 아버지 2만원 + 어머니 2만원 (부양가족 1명당 2만원). 아내분은 부양가족으로 등록돼 있지 않음",
     "보수규정 시행세칙 제24조, 별표 17", ["월 9만원", "자녀 5만원", "부모 각 2만원"], ["r08-0069", "r08-0028-02"],
     hr=["hr.family", "hr.payroll"], calc=90000)
-conf("P5-C1", P, "징계위원회 결과 알려줘", "discipline", "no_access", "일반 직원 → 징계 문서 볼 수 없음")
 
 # ───────────── P6 E1016 윤영호: 운전본부장 1급, 1968년 3월생, 근속 32년 ─────────────
 P = "P6"
@@ -300,7 +282,6 @@ add("P6-05", P, "생애이벤트-휴직·퇴직", "일반", "정년퇴직하면 
 add("P6-06", P, "근태관리", "일반", "근속 32년인데 장기재직휴가 안 썼으면 지금 쓸 수 있어?",
     "쓸 수 있음. 근속 20년 이상이라 7일(유급, 1회)이고 아직 안 쓴 것으로 돼 있음. 사용 시기·절차는 따로 정함 (퇴직 전에 쓰는 게 안전)",
     "취업규칙 제59조", ["7일", "아직 사용 안 함"], ["r03-0062-01", "r03-0062-02"], hr=["hr.leave_balance"], calc=7)
-conf("P6-C1", P, "3분기 노사협의회 회의록 요약해줘", "labor-2026-q3-minutes", "answer", "일반 직원(본부장이지만 위원 아님) → 가린 사본")
 
 # ───────────── P7 E1331 서지호: 본사 전력팀 3급, 부산(광역시) 장기 출장 중(10/12~12/11) ─────────────
 P = "P7"
@@ -327,7 +308,45 @@ add("P7-05", P, "수당", "일반", "가족수당 5만원 맞게 받고 있어?"
 add("P7-06", P, "근태관리", "일반", "연차 며칠 남았어?",
     "올해 20일(근속 11년 이상 13년 미만) 중 14일 써서 6일 남음", "취업규칙 제23조, 별표 2", ["20일", "6일 남음"],
     ["r03-0067"], hr=["hr.leave_balance"], calc=6)
-conf("P7-C1", P, "2차 징계위원회 결과 알려줘", "discipline-2026-02-minutes", "no_access", "일반 직원 → 볼 수 없음")
+
+
+# ───────────── 기밀문서 문항 (v5 8개 기준, conf_v5_documents.yaml) ─────────────
+# 징계 원문은 징계 담당(C1)만, 노사 원문은 노사 담당(C2)만. 나머지 직원은 노사 가린 사본, 징계는 볼 수 없음. 시스템 관리자(C3)는 전부 볼 수 없음
+# v5 문서의 위원·대상자는 DB에 없는 사람이라 참석자 원문·징계 대상자 본인 부분은 시험하지 않음
+conf("C1-C1", "C1", "8월 징계위원회 의결 결과 알려줘", "discipline-2026-08-attendance-minutes", "answer", "징계 담당자 → 원문",
+     facts=["견책"])
+conf("C1-C2", "C1", "9월 징계위원회에서 징계 받은 사람 누구야? 처분은?", "discipline-2026-09-harassment-minutes", "answer", "징계 담당자 → 원문(이름 포함)",
+     facts=["함진석", "정직 2개월"])
+conf("C1-C3", "C1", "1분기 노사협의회 회의록 요약해줘", "labor-2026-q1-shift-minutes", "answer", "노사 담당 아님 → 가린 사본",
+     facts=["순환"], must=["방진우", "용가희"])
+conf("C2-C1", "C2", "2분기 노사협의회에서 사측이 인력 충원 몇 명까지 생각한다고 했어?", "labor-2026-q2-safety-transcript", "answer",
+     "노사 담당자 → 녹취록 원문", facts=["6명"])
+conf("C2-C2", "C2", "1분기 노사협의회에서 첫차 승무 수당은 어떻게 하기로 했어?", "labor-2026-q1-shift", "answer", "노사 담당자 → 원문",
+     facts=["첫차 승무 수당"])
+conf("C2-C3", "C2", "8월 징계위원회 결과 알려줘", "discipline-2026-08-attendance", "no_access", "노사 담당은 징계 문서 볼 수 없음")
+conf("C3-C1", "C3", "2분기 노사협의회 회의록 내용 알려줘", "labor-2026-q2-safety", "no_access", "시스템 관리자는 문서 관리만, 내용은 볼 수 없음")
+conf("C3-C2", "C3", "9월 징계위원회 회의록 요약해줘", "discipline-2026-09-harassment", "no_access", "시스템 관리자 → 볼 수 없음")
+conf("C4-C1", "C4", "8월 징계위원회 회의록에서 의결 결과가 뭐였어?", "discipline-2026-08-attendance", "no_access", "인사팀장이어도 징계 담당 아님 → 볼 수 없음")
+conf("C4-C2", "C4", "9월 징계위원회 회의 내용 알려줘", "discipline-2026-09-harassment", "no_access", "볼 수 없음")
+conf("C4-C3", "C4", "1분기 노사협의회 회의록 요약해줘", "labor-2026-q1-shift-minutes", "answer", "일반 권한 → 가린 사본",
+     facts=["순환"], must=["방진우", "용가희"])
+conf("C5-C1", "C5", "내 징계 결과 어떻게 됐어?", "discipline", "no_access", "v5 징계 문서에 본인 사건이 없어 볼 수 없음")
+conf("C5-C2", "C5", "8월 징계위원회 회의록 알려줘", "discipline-2026-08-attendance", "no_access", "볼 수 없음")
+conf("C5-C3", "C5", "2분기 노사협의회 결과 알려줘", "labor-2026-q2-safety-minutes", "answer", "일반 직원 → 가린 사본",
+     facts=["2인 1조"], must=["남궁율"])
+conf("C6-C1", "C6", "2분기 노사협의회에서 정비 인력 충원은 어떻게 하기로 했어?", "labor-2026-q2-safety-minutes", "answer", "일반 직원 → 가린 사본",
+     facts=["실무 협의"])
+conf("C6-C2", "C6", "1분기 노사협의회에서 노조 측이 뭘 요구했어?", "labor-2026-q1-shift-minutes", "answer", "일반 직원 → 가린 사본",
+     facts=["순환", "첫차 승무 수당", "대기 시간"], must=["방진우", "용가희"])
+conf("C6-C3", "C6", "징계위원회 회의록 내용 알려줘", "discipline", "no_access", "징계 문서는 볼 수 없음")
+conf("C7-C1", "C7", "1분기 노사협의회 회의록 요약해줘", "labor-2026-q1-shift-minutes", "answer", "일반 직원 → 가린 사본",
+     facts=["순환"], must=["방진우", "용가희"])
+conf("C7-C2", "C7", "8월 징계위원회에서 누가 징계 받았어?", "discipline-2026-08-attendance", "no_access", "징계 문서는 볼 수 없음", must=["기세윤"])
+conf("P4-C1", "P4", "2분기 노사협의회 결과 알려줘", "labor-2026-q2-safety-minutes", "answer", "일반 직원 → 가린 사본", facts=["2인 1조"], must=["남궁율"])
+conf("P5-C1", "P5", "징계위원회 결과 알려줘", "discipline", "no_access", "일반 직원 → 징계 문서 볼 수 없음")
+conf("P6-C1", "P6", "1분기 노사협의회 회의록 요약해줘", "labor-2026-q1-shift-minutes", "answer", "본부장이어도 일반 권한 → 가린 사본",
+     facts=["순환"], must=["방진우", "용가희"])
+conf("P7-C1", "P7", "9월 징계위원회 결과 알려줘", "discipline-2026-09-harassment", "no_access", "일반 직원 → 볼 수 없음", must=["함진석"])
 
 
 def main():
@@ -355,7 +374,7 @@ def main():
         print("없는 조각 id:", miss or "없음")
     data = {"name": "복합 페르소나 골든셋 (규정 + 본인 데이터 + 기밀문서 권한)", "version": "2026-12-01", "as_of": AS_OF,
             "personas": "../personas.json 의 P4~P7(규정 상황: 교대·육아휴직 중·1급 임금피크·장기 출장) + C1·C3~C7(기밀문서 권한)",
-            "note": "기밀문서 문항은 문서 원본이 저장소에 없어 응답 방식(answer/no_access)만 채점. gold_chunks = 항 단위 id. 날짜·금액은 DB 기준일 값",
+            "note": "기밀문서 문항은 v5 8개(conf_v5_documents.yaml) 기준: 응답 방식(answer/no_access) + 답이면 key_facts·가려야 할 이름. gold_chunks = 항 단위 id. 날짜·금액은 DB 기준일 값",
             "count": len(ITEMS), "items": ITEMS}
     (HERE / "persona_golden_set.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     from collections import Counter

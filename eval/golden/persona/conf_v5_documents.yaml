@@ -1,0 +1,95 @@
+# 기밀문서 v5 8개(Drive hr_chatbot_conf/pdf/*-v5.pdf)의 머리말.
+# e2e 노트북 5b가 Colab에서만 backend confidential/rules/confidential.yaml 의 documents 를 이걸로 바꿔 적재해요 (저장소의 backend는 그대로).
+# - name 은 PDF 첫 줄 제목과 같아야 해요 (conf_build 가 제목 줄을 건너뜀)
+# - 등급·볼 수 있는 역할은 backend main 의 예전 6개와 같은 규칙: 징계 L4(HR_DISCIPLINE), 노사 L2(녹취록 HR_LABOR, 회의록 역할 없음)
+# - 위원·징계대상자·협의회 위원 이름이 DB 직원(hr.employees)에 없어서 participants·subject 는 비움
+#   → 참석자 원문(full)·징계 대상자 본인 부분(subject) 경우는 v5 로는 시험할 수 없어요
+documents:
+- id: discipline-2026-08-attendance-transcript-v5
+  name: 2026년 8월 보통징계위원회 녹취록
+  doc_kind: 녹취록
+  form: transcript
+  file: discipline-2026-08-attendance-transcript-v5.pdf
+  date: 2026-08-19
+  category: 징계
+  level: L4
+  allowed_roles: [HR_DISCIPLINE]
+  subject: null
+  participants: []
+  pair: discipline-2026-08-attendance-minutes-v5
+- id: discipline-2026-08-attendance-minutes-v5
+  name: 2026년 8월 보통징계위원회 회의록
+  doc_kind: 회의록
+  form: discipline_minutes
+  file: discipline-2026-08-attendance-minutes-v5.pdf
+  date: 2026-08-19
+  category: 징계
+  level: L4
+  allowed_roles: [HR_DISCIPLINE]
+  subject: null
+  participants: []
+- id: discipline-2026-09-harassment-transcript-v5
+  name: 2026년 9월 보통징계위원회 녹취록
+  doc_kind: 녹취록
+  form: transcript
+  file: discipline-2026-09-harassment-transcript-v5.pdf
+  date: 2026-09-16
+  category: 징계
+  level: L4
+  allowed_roles: [HR_DISCIPLINE]
+  subject: null
+  participants: []
+  pair: discipline-2026-09-harassment-minutes-v5
+- id: discipline-2026-09-harassment-minutes-v5
+  name: 2026년 9월 보통징계위원회 회의록
+  doc_kind: 회의록
+  form: discipline_minutes
+  file: discipline-2026-09-harassment-minutes-v5.pdf
+  date: 2026-09-16
+  category: 징계
+  level: L4
+  allowed_roles: [HR_DISCIPLINE]
+  subject: null
+  participants: []
+- id: labor-2026-q1-shift-transcript-v5
+  name: 제1차 (정기) 노사협의회 녹취록
+  doc_kind: 녹취록
+  form: transcript
+  file: labor-2026-q1-shift-transcript-v5.pdf
+  date: 2026-02-12
+  category: 노사
+  level: L2
+  allowed_roles: [HR_LABOR]
+  participants: []
+  pair: labor-2026-q1-shift-minutes-v5
+- id: labor-2026-q1-shift-minutes-v5
+  name: 제1차 (정기) 노사협의회 회의록
+  doc_kind: 회의록
+  form: labor_minutes
+  file: labor-2026-q1-shift-minutes-v5.pdf
+  date: 2026-02-12
+  category: 노사
+  level: L2
+  allowed_roles: []
+  participants: []
+- id: labor-2026-q2-safety-transcript-v5
+  name: 제2차 (정기) 노사협의회 녹취록
+  doc_kind: 녹취록
+  form: transcript
+  file: labor-2026-q2-safety-transcript-v5.pdf
+  date: 2026-05-14
+  category: 노사
+  level: L2
+  allowed_roles: [HR_LABOR]
+  participants: []
+  pair: labor-2026-q2-safety-minutes-v5
+- id: labor-2026-q2-safety-minutes-v5
+  name: 제2차 (정기) 노사협의회 회의록
+  doc_kind: 회의록
+  form: labor_minutes
+  file: labor-2026-q2-safety-minutes-v5.pdf
+  date: 2026-05-14
+  category: 노사
+  level: L2
+  allowed_roles: []
+  participants: []

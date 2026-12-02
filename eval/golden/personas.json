@@ -10,108 +10,96 @@
  },
  "conf_documents": [
   {
-   "doc_id": "discipline-2026-03-transcript",
+   "doc_id": "discipline-2026-08-attendance-transcript-v5",
    "category": "징계",
    "doc_kind": "녹취록",
    "level": "L4",
-   "date": "2026-10-22",
+   "date": "2026-08-19",
    "allowed_roles": [
     "HR_DISCIPLINE"
    ],
-   "subject_emp_id": "E1545",
-   "participants": [
-    "E1167:COMMITTEE_CHAIR",
-    "E1007:COMMITTEE",
-    "E1012:COMMITTEE",
-    "E1013:COMMITTEE"
-   ]
+   "subject_emp_id": null,
+   "participants": []
   },
   {
-   "doc_id": "discipline-2026-03-minutes",
+   "doc_id": "discipline-2026-08-attendance-minutes-v5",
    "category": "징계",
    "doc_kind": "회의록",
    "level": "L4",
-   "date": "2026-10-22",
+   "date": "2026-08-19",
    "allowed_roles": [
     "HR_DISCIPLINE"
    ],
-   "subject_emp_id": "E1545",
-   "participants": [
-    "E1167:COMMITTEE_CHAIR",
-    "E1007:COMMITTEE",
-    "E1012:COMMITTEE",
-    "E1013:COMMITTEE"
-   ]
+   "subject_emp_id": null,
+   "participants": []
   },
   {
-   "doc_id": "discipline-2026-02-minutes",
+   "doc_id": "discipline-2026-09-harassment-transcript-v5",
+   "category": "징계",
+   "doc_kind": "녹취록",
+   "level": "L4",
+   "date": "2026-09-16",
+   "allowed_roles": [
+    "HR_DISCIPLINE"
+   ],
+   "subject_emp_id": null,
+   "participants": []
+  },
+  {
+   "doc_id": "discipline-2026-09-harassment-minutes-v5",
    "category": "징계",
    "doc_kind": "회의록",
    "level": "L4",
-   "date": "2026-06-17",
+   "date": "2026-09-16",
    "allowed_roles": [
     "HR_DISCIPLINE"
    ],
-   "subject_emp_id": "E1643",
-   "participants": [
-    "E1167:COMMITTEE_CHAIR",
-    "E1012:COMMITTEE",
-    "E1013:COMMITTEE",
-    "E1003:COMMITTEE"
-   ]
+   "subject_emp_id": null,
+   "participants": []
   },
   {
-   "doc_id": "labor-2026-q4-transcript",
+   "doc_id": "labor-2026-q1-shift-transcript-v5",
    "category": "노사",
    "doc_kind": "녹취록",
    "level": "L2",
-   "date": "2026-11-05",
+   "date": "2026-02-12",
    "allowed_roles": [
     "HR_LABOR"
    ],
    "subject_emp_id": null,
-   "participants": [
-    "E1231:COUNCIL",
-    "E1489:COUNCIL",
-    "E1003:COUNCIL",
-    "E1459:COUNCIL",
-    "E1558:COUNCIL",
-    "E1014:COUNCIL"
-   ]
+   "participants": []
   },
   {
-   "doc_id": "labor-2026-q4-minutes",
+   "doc_id": "labor-2026-q1-shift-minutes-v5",
    "category": "노사",
    "doc_kind": "회의록",
    "level": "L2",
-   "date": "2026-11-05",
+   "date": "2026-02-12",
    "allowed_roles": [],
    "subject_emp_id": null,
-   "participants": [
-    "E1231:COUNCIL",
-    "E1489:COUNCIL",
-    "E1003:COUNCIL",
-    "E1459:COUNCIL",
-    "E1558:COUNCIL",
-    "E1014:COUNCIL"
-   ]
+   "participants": []
   },
   {
-   "doc_id": "labor-2026-q3-minutes",
+   "doc_id": "labor-2026-q2-safety-transcript-v5",
+   "category": "노사",
+   "doc_kind": "녹취록",
+   "level": "L2",
+   "date": "2026-05-14",
+   "allowed_roles": [
+    "HR_LABOR"
+   ],
+   "subject_emp_id": null,
+   "participants": []
+  },
+  {
+   "doc_id": "labor-2026-q2-safety-minutes-v5",
    "category": "노사",
    "doc_kind": "회의록",
    "level": "L2",
-   "date": "2026-08-20",
+   "date": "2026-05-14",
    "allowed_roles": [],
    "subject_emp_id": null,
-   "participants": [
-    "E1231:COUNCIL",
-    "E1489:COUNCIL",
-    "E1003:COUNCIL",
-    "E1459:COUNCIL",
-    "E1558:COUNCIL",
-    "E1014:COUNCIL"
-   ]
+   "participants": []
   }
  ],
  "personas": [
@@ -137,12 +125,14 @@
     ],
     "duty_label": null,
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny",
-     "labor-2026-q4-transcript": "masked",
-     "labor-2026-q4-minutes": "masked",
-     "labor-2026-q3-minutes": "masked"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
     }
    }
   },
@@ -168,12 +158,14 @@
     ],
     "duty_label": null,
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny",
-     "labor-2026-q4-transcript": "masked",
-     "labor-2026-q4-minutes": "masked",
-     "labor-2026-q3-minutes": "masked"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
     }
    }
   },
@@ -199,12 +191,14 @@
     ],
     "duty_label": null,
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny",
-     "labor-2026-q4-transcript": "masked",
-     "labor-2026-q4-minutes": "masked",
-     "labor-2026-q3-minutes": "masked"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
     }
    }
   },
@@ -230,12 +224,14 @@
     ],
     "duty_label": null,
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny",
-     "labor-2026-q4-transcript": "masked",
-     "labor-2026-q4-minutes": "masked",
-     "labor-2026-q3-minutes": "masked"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
     }
    }
   },
@@ -261,12 +257,14 @@
     ],
     "duty_label": null,
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny",
-     "labor-2026-q4-transcript": "masked",
-     "labor-2026-q4-minutes": "masked",
-     "labor-2026-q3-minutes": "masked"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
     }
    }
   },
@@ -292,12 +290,14 @@
     ],
     "duty_label": null,
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny",
-     "labor-2026-q4-transcript": "masked",
-     "labor-2026-q4-minutes": "masked",
-     "labor-2026-q3-minutes": "masked"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
     }
    }
   },
@@ -323,12 +323,14 @@
     ],
     "duty_label": null,
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny",
-     "labor-2026-q4-transcript": "masked",
-     "labor-2026-q4-minutes": "masked",
-     "labor-2026-q3-minutes": "masked"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
     }
    }
   },
@@ -355,12 +357,14 @@
     ],
     "duty_label": "징계 담당자",
     "access": {
-     "discipline-2026-03-transcript": "full",
-     "discipline-2026-03-minutes": "full",
-     "discipline-2026-02-minutes": "full",
-     "labor-2026-q4-transcript": "masked",
-     "labor-2026-q4-minutes": "masked",
-     "labor-2026-q3-minutes": "masked"
+     "discipline-2026-08-attendance-transcript-v5": "full",
+     "discipline-2026-08-attendance-minutes-v5": "full",
+     "discipline-2026-09-harassment-transcript-v5": "full",
+     "discipline-2026-09-harassment-minutes-v5": "full",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
     }
    }
   },
@@ -387,12 +391,14 @@
     ],
     "duty_label": "노사 담당자",
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny",
-     "labor-2026-q4-transcript": "full",
-     "labor-2026-q4-minutes": "full",
-     "labor-2026-q3-minutes": "full"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "full",
+     "labor-2026-q1-shift-minutes-v5": "full",
+     "labor-2026-q2-safety-transcript-v5": "full",
+     "labor-2026-q2-safety-minutes-v5": "full"
     }
    }
   },
@@ -419,12 +425,14 @@
     ],
     "duty_label": "시스템 관리자",
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny",
-     "labor-2026-q4-transcript": "deny",
-     "labor-2026-q4-minutes": "deny",
-     "labor-2026-q3-minutes": "deny"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "deny",
+     "labor-2026-q1-shift-minutes-v5": "deny",
+     "labor-2026-q2-safety-transcript-v5": "deny",
+     "labor-2026-q2-safety-minutes-v5": "deny"
     }
    }
   },
@@ -443,7 +451,7 @@
    "status": "재직",
    "hire_date": "1991-09-01",
    "birth_date": "1967-04-03",
-   "profile": "인사팀장. 2026-06 징계위원회 위원, 노사협의회 위원 — 참석한 회의만 원문",
+   "profile": "인사팀장(1급, 59세, 정년 2027) — 담당 역할 없음. 예전 6개 문서에선 징계·노사 위원이었지만 v5 문서엔 참석 안 함",
    "conf": {
     "roles": [
      "EMPLOYEE",
@@ -451,12 +459,14 @@
     ],
     "duty_label": null,
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "full",
-     "labor-2026-q4-transcript": "full",
-     "labor-2026-q4-minutes": "full",
-     "labor-2026-q3-minutes": "full"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
     }
    }
   },
@@ -475,19 +485,21 @@
    "status": "재직",
    "hire_date": "2021-11-01",
    "birth_date": "1992-09-01",
-   "profile": "운전계획팀 3급 과장. 2026-10 징계위원회 징계 대상자 — 회의록에서 본인 부분만",
+   "profile": "운전계획팀 3급 과장, 올해 승진 — 예전 6개 문서에선 징계 대상자였지만 v5 징계 문서엔 본인 사건 없음",
    "conf": {
     "roles": [
      "EMPLOYEE"
     ],
     "duty_label": null,
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "subject",
-     "discipline-2026-02-minutes": "deny",
-     "labor-2026-q4-transcript": "masked",
-     "labor-2026-q4-minutes": "masked",
-     "labor-2026-q3-minutes": "masked"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
     }
    }
   },
@@ -506,19 +518,21 @@
    "status": "재직",
    "hire_date": "2020-02-01",
    "birth_date": "1989-03-15",
-   "profile": "IT팀 4급 대리, 노사협의회 근로자위원 — 담당 역할 없이 참석자라서 노사 원문",
+   "profile": "IT팀 4급 대리, 3살 아들 — 예전 6개 문서에선 노사협의회 위원(원문), v5에선 일반 직원(가린 사본)",
    "conf": {
     "roles": [
      "EMPLOYEE"
     ],
     "duty_label": null,
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny",
-     "labor-2026-q4-transcript": "full",
-     "labor-2026-q4-minutes": "full",
-     "labor-2026-q3-minutes": "full"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
     }
    }
   },
@@ -537,19 +551,21 @@
    "status": "재직",
    "hire_date": "2018-12-01",
    "birth_date": "1989-08-20",
-   "profile": "감사팀 4급 대리, 노사협의회 근로자위원. 배우자·초1·6살 자녀·아버지 부양 (가족수당 18만원)",
+   "profile": "감사팀 4급 대리, 배우자·초1·6살 자녀·아버지 부양 (가족수당 18만원) — v5에선 일반 직원(가린 사본)",
    "conf": {
     "roles": [
      "EMPLOYEE"
     ],
     "duty_label": null,
     "access": {
-     "discipline-2026-03-transcript": "deny",
-     "discipline-2026-03-minutes": "deny",
-     "discipline-2026-02-minutes": "deny",
-     "labor-2026-q4-transcript": "full",
-     "labor-2026-q4-minutes": "full",
-     "labor-2026-q3-minutes": "full"
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
     }
    }
   }
