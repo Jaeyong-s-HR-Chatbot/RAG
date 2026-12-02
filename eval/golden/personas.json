@@ -1,7 +1,7 @@
 {
  "name": "e2e 평가 페르소나",
  "as_of": "2026-12-01",
- "note": "P1~P3 = 예전 임직원 골든셋 로그인 사번. C1~C7 = 복합 페르소나 골든셋(기밀문서 권한이 다른 사람). conf.access = backend app.conf_access.access 결과 (build_personas.py, 녹취록 L2는 NLI 성공 가정)",
+ "note": "P1~P3 = 예전 임직원 골든셋 로그인 사번. P4~P7·C1~C7 = 복합 페르소나 골든셋 (P: 규정 상황, C: 기밀문서 권한). conf.access = backend app.conf_access.access 결과 (build_personas.py, 녹취록 L2는 NLI 성공 가정)",
  "access_modes": {
   "full": "원문",
   "subject": "본인 부분만",
@@ -193,6 +193,130 @@
    "hire_date": "2026-04-01",
    "birth_date": "1997-07-20",
    "profile": "본사 경영지원본부 홍보팀 사무직, 29세 여성, 2026-04 입사(1년 미만), 5급 사원, 어머니(56) 피부양자, 남편(32)",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "P4",
+   "use": "복합 페르소나",
+   "emp_id": "E1377",
+   "login_id": "e1377",
+   "name": "최도윤",
+   "dept": "차량1사업소",
+   "site": "수도권",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "교대근무",
+   "status": "재직",
+   "hire_date": "2016-01-01",
+   "birth_date": "1990-09-21",
+   "profile": "수도권 차량1사업소 교대근무 3급 과장. 둘째 출생(2026-08-14), 배우자출산휴가 20일 사용, 장기재직휴가 5일 사용",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "P5",
+   "use": "복합 페르소나",
+   "emp_id": "E1367",
+   "login_id": "e1367",
+   "name": "강민재",
+   "dept": "IT팀",
+   "site": "본사",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "휴직",
+   "hire_date": "2015-07-01",
+   "birth_date": "1988-07-19",
+   "profile": "본사 IT팀 3급 과장. 육아휴직 중(2026-07-01~2027-06-30), 부모님 부양",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "P6",
+   "use": "복합 페르소나",
+   "emp_id": "E1016",
+   "login_id": "e1016",
+   "name": "윤영호",
+   "dept": "운전계획팀",
+   "site": "본사",
+   "grade": 1,
+   "position": "부장",
+   "duty": "본부장",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "1994-01-01",
+   "birth_date": "1968-03-25",
+   "profile": "운전본부장 1급 부장, 1968년 3월생·근속 32년, 정년 2028-06-30, 임금피크 1년차",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-03-transcript": "deny",
+     "discipline-2026-03-minutes": "deny",
+     "discipline-2026-02-minutes": "deny",
+     "labor-2026-q4-transcript": "masked",
+     "labor-2026-q4-minutes": "masked",
+     "labor-2026-q3-minutes": "masked"
+    }
+   }
+  },
+  {
+   "key": "P7",
+   "use": "복합 페르소나",
+   "emp_id": "E1331",
+   "login_id": "e1331",
+   "name": "서지호",
+   "dept": "전력팀",
+   "site": "본사",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2014-01-01",
+   "birth_date": "1987-10-09",
+   "profile": "본사 전력팀 3급 과장, 부산(광역시) 장기 출장 중(2026-10-12~2026-12-11)",
    "conf": {
     "roles": [
      "EMPLOYEE"
