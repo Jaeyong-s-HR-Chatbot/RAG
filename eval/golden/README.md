@@ -10,6 +10,26 @@
 | [`hang_review.csv`](hang_review.csv) | 0 | 항 단위 정답 중 사람이 확인할 문항 (`add_hang_gold.py`). 2026-11-27 87문항 모두 확인함 |
 | [`../security/security_cases.jsonl`](../security/security_cases.jsonl) | 32 | 보안 |
 
+## e2e 페르소나 (personas.json)
+
+`scripts/eval_golden.py generate --mode e2e`가 문항의 `persona`로 로그인할 사번을 찾는 표예요. `build_personas.py`가 DB(hr.employees)와 backend 권한 코드로 만들어요.
+
+| key | 쓰임 | 사람 |
+| --- | --- | --- |
+| P1~P3 | 골든셋 질문 페르소나 | E1634 이승민 · E1033 최준서 · E1768 송은지 (`DB/data/meta/golden_personas.json`과 같은 사람) |
+| P4~P7 | 보강 후보 (질문 아직 없음) | E1377 교대근무 · E1367 육아휴직 중 · E1016 1급 정년 2년 전 · E1331 장기 출장 중 |
+| C1~C6 | 기밀문서 권한 시험 | E1686 징계 담당 · E1707 노사 담당 · E1622 시스템 관리자 · E1003 인사팀장(위원) · E1545 징계 대상자 · E1489 노사협의회 근로자위원 |
+
+- 모든 페르소나에 `conf`(기밀문서 역할 `roles`, 문서별 열람 `access`)가 있어요. `access`는 backend `app.conf_access.access` 결과예요.
+  - `full` 원문 · `subject` 징계 대상자 본인 부분만 · `masked` 가린 사본 · `deny` 볼 수 없음
+  - 일반 직원(P1~P7)은 징계 문서 `deny`, 노사 문서 `masked`. 다섯 가지 결과는 C1~C6으로 모두 나와요.
+- 예전엔 `DB/data/meta/demo_personas.json`을 읽어서, 본인 데이터가 아닌 문항(243개)이 시연용 다른 직원(P1 E1584 등)으로 로그인됐어요.
+
+```bash
+set HRDB_URL=postgresql://hr:hrpass@localhost:5433/hrdb
+..\..\..\backend\.venv\Scripts\python build_personas.py   # backend 폴더가 다르면 인자로
+```
+
 ## 본인 데이터 문항 (golden_set.json, needs_hr_data 33문항)
 
 질문셋 페르소나와 맞춘 DB 직원(`DB/data/meta/golden_personas.json`)으로 평가해요.
