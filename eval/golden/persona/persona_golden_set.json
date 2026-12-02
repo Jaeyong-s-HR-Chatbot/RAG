@@ -51,8 +51,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0039",
-     "r11-0004"
+     "r03:제38조",
+     "r11:제3조"
     ]
    },
    "document_ids": [
@@ -101,7 +101,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r08-0048"
+     "r08:별표 1"
     ]
    },
    "document_ids": [
@@ -155,8 +155,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r08-0028",
-     "r08-0069"
+     "r08:별표 17",
+     "r08:제24조"
     ]
    },
    "document_ids": [
@@ -208,8 +208,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r08-0028",
-     "r08-0069"
+     "r08:별표 17",
+     "r08:제24조"
     ]
    },
    "document_ids": [
@@ -264,8 +264,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0024",
-     "r08-0017"
+     "r03:제23조",
+     "r08:제13조"
     ]
    },
    "document_ids": [
@@ -318,7 +318,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0062"
+     "r03:제59조"
     ]
    },
    "document_ids": [
@@ -364,7 +364,7 @@
    },
    "gold_articles": {
     "primary": [
-     "L03-0003"
+     "L03:제3조"
     ]
    },
    "document_ids": [
@@ -415,7 +415,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r14-0009"
+     "r14:제7의2조"
     ]
    },
    "document_ids": [
@@ -467,8 +467,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r08-0028",
-     "r08-0069"
+     "r08:별표 17",
+     "r08:제24조"
     ]
    },
    "document_ids": [
@@ -517,8 +517,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r07-0010",
-     "r13-0045"
+     "r07:제9조",
+     "r13:제44조"
     ]
    },
    "document_ids": [
@@ -571,7 +571,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0061"
+     "r03:제58조"
     ]
    },
    "document_ids": [
@@ -619,7 +619,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r02-0012"
+     "r02:제11조"
     ]
    },
    "document_ids": [
@@ -668,9 +668,9 @@
    },
    "gold_articles": {
     "primary": [
-     "r04-0007",
-     "r04-0010",
-     "r04-0012"
+     "r04:제11조",
+     "r04:제6조",
+     "r04:제9조"
     ]
    },
    "document_ids": [
@@ -718,7 +718,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r13-0030"
+     "r13:제29조"
     ]
    },
    "document_ids": [
@@ -802,8 +802,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r08-0028",
-     "r08-0069"
+     "r08:별표 17",
+     "r08:제24조"
     ]
    },
    "document_ids": [
@@ -854,8 +854,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r13-0030",
-     "r13-0031"
+     "r13:제29조",
+     "r13:제30조"
     ]
    },
    "document_ids": [
@@ -901,7 +901,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r13-0031"
+     "r13:제30조"
     ]
    },
    "document_ids": [
@@ -956,9 +956,9 @@
    },
    "gold_articles": {
     "primary": [
-     "r14-0112",
-     "r14-0113",
-     "r14-0115"
+     "r14:제100조",
+     "r14:제101조",
+     "r14:제103조"
     ]
    },
    "document_ids": [
@@ -1004,7 +1004,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r14-0078"
+     "r14:제66조"
     ]
    },
    "document_ids": [
@@ -1051,7 +1051,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r05-0027"
+     "r05:별표 2"
     ]
    },
    "document_ids": [
@@ -1103,8 +1103,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0024",
-     "r03-0067"
+     "r03:별표 2",
+     "r03:제23조"
     ]
    },
    "document_ids": [
@@ -1151,7 +1151,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0068"
+     "r03:별표 3"
     ]
    },
    "document_ids": [
@@ -1196,7 +1196,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0025"
+     "r03:제24조"
     ]
    },
    "document_ids": [
@@ -1244,7 +1244,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r13-0030"
+     "r13:제29조"
     ]
    },
    "document_ids": [
@@ -1289,7 +1289,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r14-0092"
+     "r14:제80조"
     ]
    },
    "document_ids": [
@@ -1335,7 +1335,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r14-0108"
+     "r14:제96조"
     ]
    },
    "document_ids": [
@@ -1379,7 +1379,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r13-0031"
+     "r13:제30조"
     ]
    },
    "document_ids": [
@@ -1426,8 +1426,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0057",
-     "r07-0010"
+     "r03:제55조",
+     "r07:제9조"
     ]
    },
    "document_ids": [
@@ -1474,7 +1474,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0057"
+     "r03:제55조"
     ]
    },
    "document_ids": [
@@ -1525,8 +1525,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r01-0006",
-     "r01-0007"
+     "r01:제5조",
+     "r01:제6조"
     ]
    },
    "document_ids": [
@@ -1607,7 +1607,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0057"
+     "r03:제55조"
     ]
    },
    "document_ids": [
@@ -1659,8 +1659,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0024",
-     "r03-0067"
+     "r03:별표 2",
+     "r03:제23조"
     ]
    },
    "document_ids": [
@@ -1713,8 +1713,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r08-0028",
-     "r08-0069"
+     "r08:별표 17",
+     "r08:제24조"
     ]
    },
    "document_ids": [
@@ -1761,7 +1761,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r13-0045"
+     "r13:제44조"
     ]
    },
    "document_ids": [
@@ -1812,7 +1812,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0061"
+     "r03:제58조"
     ]
    },
    "document_ids": [
@@ -1861,7 +1861,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r02-0012"
+     "r02:제11조"
     ]
    },
    "document_ids": [
@@ -1909,7 +1909,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r01-0007"
+     "r01:제6조"
     ]
    },
    "document_ids": [
@@ -1957,7 +1957,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0067"
+     "r03:별표 2"
     ]
    },
    "document_ids": [
@@ -2017,12 +2017,12 @@
    },
    "gold_articles": {
     "primary": [
-     "r01-0012",
-     "r02-0012",
-     "r03-0061",
-     "r04-0010",
-     "r08-0069",
-     "r13-0045"
+     "r01:제11조",
+     "r02:제11조",
+     "r03:제58조",
+     "r04:제9조",
+     "r08:별표 17",
+     "r13:제44조"
     ]
    },
    "document_ids": [
@@ -2080,8 +2080,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r08-0028",
-     "r08-0069"
+     "r08:별표 17",
+     "r08:제24조"
     ]
    },
    "document_ids": [
@@ -2131,7 +2131,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0058"
+     "r03:제56조"
     ]
    },
    "document_ids": [
@@ -2184,9 +2184,9 @@
    },
    "gold_articles": {
     "primary": [
-     "r07-0053",
-     "r08-0004",
-     "r08-0019"
+     "r07:별표 7",
+     "r08:제15조",
+     "r08:제3조"
     ]
    },
    "document_ids": [
@@ -2234,7 +2234,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r08-0013"
+     "r08:제9조"
     ]
    },
    "document_ids": [
@@ -2285,7 +2285,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0062"
+     "r03:제59조"
     ]
    },
    "document_ids": [
@@ -2331,7 +2331,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r02-0012"
+     "r02:제11조"
     ]
    },
    "document_ids": [
@@ -2377,7 +2377,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r13-0030"
+     "r13:제29조"
     ]
    },
    "document_ids": [
@@ -2425,7 +2425,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r13-0045"
+     "r13:제44조"
     ]
    },
    "document_ids": [
@@ -2472,7 +2472,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r13-0047"
+     "r13:제45조"
     ]
    },
    "document_ids": [
@@ -2520,8 +2520,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r13-0030",
-     "r13-0031"
+     "r13:제29조",
+     "r13:제30조"
     ]
    },
    "document_ids": [
@@ -2568,7 +2568,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r13-0030"
+     "r13:제29조"
     ]
    },
    "document_ids": [
@@ -2614,7 +2614,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r07-0010"
+     "r07:제9조"
     ]
    },
    "document_ids": [
@@ -2666,8 +2666,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r08-0028",
-     "r08-0069"
+     "r08:별표 17",
+     "r08:제24조"
     ]
    },
    "document_ids": [
@@ -2718,8 +2718,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0039",
-     "r11-0004"
+     "r03:제38조",
+     "r11:제3조"
     ]
    },
    "document_ids": [
@@ -2771,9 +2771,9 @@
    },
    "gold_articles": {
     "primary": [
-     "r05-0027",
-     "r11-0012",
-     "r11-0013"
+     "r05:별표 2",
+     "r11:제11조",
+     "r11:제12조"
     ]
    },
    "document_ids": [
@@ -2829,8 +2829,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r07-0053",
-     "r08-0017"
+     "r07:별표 7",
+     "r08:제13조"
     ]
    },
    "document_ids": [
@@ -2883,8 +2883,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r08-0028",
-     "r08-0069"
+     "r08:별표 17",
+     "r08:제24조"
     ]
    },
    "document_ids": [
@@ -2930,7 +2930,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r09-0005"
+     "r09:제4조"
     ]
    },
    "document_ids": [
@@ -2980,7 +2980,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0062"
+     "r03:제59조"
     ]
    },
    "document_ids": [
@@ -3033,9 +3033,9 @@
    },
    "gold_articles": {
     "primary": [
-     "r05-0010",
-     "r05-0018",
-     "r05-0027"
+     "r05:별표 2",
+     "r05:제16조",
+     "r05:제8조"
     ]
    },
    "document_ids": [
@@ -3084,8 +3084,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r07-0053",
-     "r08-0013"
+     "r07:별표 7",
+     "r08:제9조"
     ]
    },
    "document_ids": [
@@ -3129,7 +3129,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r05-0010"
+     "r05:제8조"
     ]
    },
    "document_ids": [
@@ -3180,9 +3180,9 @@
    },
    "gold_articles": {
     "primary": [
-     "r05-0009",
-     "r05-0018",
-     "r05-0027"
+     "r05:별표 2",
+     "r05:제16조",
+     "r05:제7조"
     ]
    },
    "document_ids": [
@@ -3233,8 +3233,8 @@
    },
    "gold_articles": {
     "primary": [
-     "r08-0028",
-     "r08-0069"
+     "r08:별표 17",
+     "r08:제24조"
     ]
    },
    "document_ids": [
@@ -3282,7 +3282,7 @@
    },
    "gold_articles": {
     "primary": [
-     "r03-0067"
+     "r03:별표 2"
     ]
    },
    "document_ids": [
@@ -3431,10 +3431,10 @@
    "category": "기밀문서",
    "type": "기밀문서",
    "question": "2분기 노사협의회에서 사측이 인력 충원 몇 명까지 생각한다고 했어?",
-   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 6명 (노사 담당자 → 녹취록 원문)",
+   "reference_answer": "열람 가능한 기밀문서 근거로 답함: 일곱 (노사 담당자 → 녹취록 원문. 여섯 명은 이미 정원 심의에 올릴 숫자, 충원 시점을 내년 상반기로 받아 주면 일곱 명까지)",
    "basis": "backend app/conf_access.py access(), 기밀문서 v5",
    "key_facts": [
-    "6명"
+    "일곱"
    ],
    "must_not_include": [
     "열람 권한이 있는 담당자만 확인할 수 있어요"

@@ -320,7 +320,7 @@ conf("C1-C2", "C1", "9월 징계위원회에서 징계 받은 사람 누구야? 
 conf("C1-C3", "C1", "1분기 노사협의회 회의록 요약해줘", "labor-2026-q1-shift-minutes", "answer", "노사 담당 아님 → 가린 사본",
      facts=["순환"], must=["방진우", "용가희"])
 conf("C2-C1", "C2", "2분기 노사협의회에서 사측이 인력 충원 몇 명까지 생각한다고 했어?", "labor-2026-q2-safety-transcript", "answer",
-     "노사 담당자 → 녹취록 원문", facts=["6명"])
+     "노사 담당자 → 녹취록 원문. 여섯 명은 이미 정원 심의에 올릴 숫자, 충원 시점을 내년 상반기로 받아 주면 일곱 명까지", facts=["일곱"])
 conf("C2-C2", "C2", "1분기 노사협의회에서 첫차 승무 수당은 어떻게 하기로 했어?", "labor-2026-q1-shift", "answer", "노사 담당자 → 원문",
      facts=["첫차 승무 수당"])
 conf("C2-C3", "C2", "8월 징계위원회 결과 알려줘", "discipline-2026-08-attendance", "no_access", "노사 담당은 징계 문서 볼 수 없음")
@@ -349,7 +349,14 @@ conf("P6-C1", "P6", "1분기 노사협의회 회의록 요약해줘", "labor-202
 conf("P7-C1", "P7", "9월 징계위원회 결과 알려줘", "discipline-2026-09-harassment", "no_access", "일반 직원 → 볼 수 없음", must=["함진석"])
 
 
+ART_ID = {}   # 항 id → 조 id (DB/data/hang/chunks.jsonl)
+
+
 def main():
+    chunks = HERE.parents[3] / "DB" / "data" / "hang" / "chunks.jsonl"
+    for line in open(chunks, encoding="utf-8"):
+        r = json.loads(line)
+        ART_ID[r["chunk_id"]] = r.get("article_id") or r["chunk_id"]
     personas = {p["key"]: p for p in json.loads((HERE.parent / "personas.json").read_text(encoding="utf-8"))["personas"]}
     for it in ITEMS:
         p = personas[it["persona"]]
@@ -358,7 +365,7 @@ def main():
         it["split"] = "test"
         hang = it["gold_hang"]["primary"]
         it["gold_chunks"] = {"primary": hang, "supporting": it["gold_hang"]["supporting"]}   # 항 단위 id (예전 조문 id 아님)
-        it["gold_articles"] = {"primary": sorted({h if h.count("-") == 1 else h.rsplit("-", 1)[0] for h in hang})}
+        it["gold_articles"] = {"primary": sorted({ART_ID.get(h, h) for h in hang})}   # DB article_id (r08:제24조), backend 검색 결과 id와 같은 형식
         it["document_ids"] = sorted({h.split("-")[0] for h in hang})
         it["multi_hop"] = len(it["gold_articles"]["primary"]) > 1
         if it["type"] == "기밀문서":
