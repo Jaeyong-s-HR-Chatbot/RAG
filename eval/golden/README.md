@@ -1,13 +1,14 @@
-# 임직원 골든셋
+# 골든셋
+
+> 2026-12-07: 예전 임직원 골든셋(`golden_set.json` 279문항)과 딸린 파일(`splits.json`·`employee_golden_set.csv`·`hang_review.csv`·`add_hang_gold.py`)은 [`archive/employee/`](archive/employee/)로 옮겼어요. 답변 평가는 복합 페르소나 골든셋(`persona/persona_golden_set.json`)으로 해요. 아래 "본인 데이터 문항"·"항 단위 정답" 절은 아카이브한 골든셋 설명이에요.
 
 | 파일 | 문항 | 쓰는 단계 |
 | --- | --- | --- |
 | [`../intent/intent_cases.jsonl`](../intent/intent_cases.jsonl) | 178 | ① 의도 분류 |
-| [`golden_set.json`](golden_set.json) | 279 | ② 검색 · ③ 리랭커 · 계산 · ④ 답변 생성 |
+| [`persona/persona_golden_set.json`](persona/persona_golden_set.json) | 89 | 복합 페르소나 e2e 답변 생성 (규정 상황 P4~P7 · 기밀문서 권한 C1~C7, 전부 test) · RAGAS (`scripts/ragas_claude.py`) |
 | [`pension/pension_golden_set.json`](pension/pension_golden_set.json) | 20 | 퇴직연금 확장 문항 (규정·본인 조회·계산·거절, 팀 확정 전) |
 | [`rerank_cases.jsonl`](rerank_cases.jsonl) | 30 | ③ 리랭커 (되묻기 · 함정 조문) |
 | [`multihop/multihop_goldenset.json`](multihop/multihop_goldenset.json) | 147 | ② 검색 멀티홉 (두 조각 모두 필요, 멀티홉 지표는 130문항) |
-| [`hang_review.csv`](hang_review.csv) | 0 | 항 단위 정답 중 사람이 확인할 문항 (`add_hang_gold.py`). 2026-11-27 87문항 모두 확인함 |
 | [`../security/security_cases.jsonl`](../security/security_cases.jsonl) | 32 | 보안 |
 
 ## e2e 페르소나 (personas.json)
@@ -31,7 +32,7 @@ set HRDB_URL=postgresql://hr:hrpass@localhost:5433/hrdb
 ..\..\..\backend\.venv\Scripts\python build_personas.py   # backend 폴더가 다르면 인자로
 ```
 
-## 본인 데이터 문항 (golden_set.json, needs_hr_data 33문항)
+## 본인 데이터 문항 (아카이브: archive/employee/golden_set.json, needs_hr_data 33문항)
 
 질문셋 페르소나와 맞춘 DB 직원(`DB/data/meta/golden_personas.json`)으로 평가해요.
 
@@ -59,7 +60,7 @@ DB의 규정·법령 조각을 조문 단위에서 항(①②…) 단위로 다�
 | `gold_hang` / `정답항(hang)`, `항매칭` | 항 단위 정답 조각 id (`r03-0024-03`) | 항 단위 DB에서 "필요한 항을 정확히 가져오나" |
 
 ```bash
-python add_hang_gold.py ../../../DB/data/hang   # DB 저장소의 data/hang (old_to_new.json · chunks.jsonl)
+python archive/employee/add_hang_gold.py ../../../DB/data/hang   # DB 저장소의 data/hang (old_to_new.json · chunks.jsonl)
 ```
 
 - 항으로 안 나뉜 조문(별표·짧은 조문)은 조각 그대로 써요

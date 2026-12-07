@@ -1,4 +1,7 @@
-"""골든셋(eval/golden/golden_set.json, 279문항)으로 검색·답변을 단계별로 평가한다.
+"""골든셋으로 검색·답변을 단계별로 평가한다.
+
+골든셋은 복합 페르소나 골든셋(eval/golden/persona/persona_golden_set.json, 89문항, 문항마다 split·emp_id)이 기본이에요.
+예전 임직원 골든셋(279문항)은 eval/golden/archive/employee/ 로 옮겼어요 (EVAL_GOLDEN=employee 로 다시 돌릴 수는 있음).
 
 노션 '골든셋 > 답변생성(LLM) 골든셋 > 평가' 페이지 기준.
 
@@ -34,10 +37,10 @@ ROOT = Path(__file__).resolve().parents[1]          # eval/ 폴더가 있는 곳
 BACKEND = Path(os.getenv("BACKEND_DIR") or (ROOT if (ROOT / "app").is_dir() else ROOT.parent / "backend")).resolve()
 REPO = BACKEND.parent                                 # hr_chatbot (DB/ 폴더가 있는 곳)
 GOLDEN_DIR = ROOT / "eval" / "golden"
-# EVAL_GOLDEN=persona → 복합 페르소나 골든셋(eval/golden/persona/persona_golden_set.json, 문항마다 split·emp_id 있음)
-GOLDEN_PATH = {"persona": GOLDEN_DIR / "persona" / "persona_golden_set.json"}.get(os.getenv("EVAL_GOLDEN", ""),
-                                                                                  GOLDEN_DIR / "golden_set.json")
-SPLIT_PATH = GOLDEN_DIR / "splits.json"
+# 기본: 복합 페르소나 골든셋(문항마다 split·emp_id 있음). EVAL_GOLDEN=employee → 아카이브한 예전 임직원 골든셋(279)
+ARCHIVE_DIR = GOLDEN_DIR / "archive" / "employee"
+GOLDEN_PATH = ARCHIVE_DIR / "golden_set.json" if os.getenv("EVAL_GOLDEN") == "employee" else GOLDEN_DIR / "persona" / "persona_golden_set.json"
+SPLIT_PATH = ARCHIVE_DIR / "splits.json"   # split 칸이 없는 예전 임직원 골든셋만 씀
 RUNS_DIR = GOLDEN_DIR / "runs"
 CORPUS_FILES = [REPO / "DB" / "data" / "regs" / "chunks.jsonl", REPO / "DB" / "data" / "laws" / "chunks.jsonl"]
 MERGED_CORPUS = GOLDEN_DIR / "cache" / "all_chunks.jsonl"
