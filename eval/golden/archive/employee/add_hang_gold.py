@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-HANG = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "../../../DB/data/hang"
+HANG = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "../../../../../DB/data/hang"
 GOLD = HERE / "golden_set.json"
 CSV = HERE / "employee_golden_set.csv"
 REVIEW = HERE / "hang_review.csv"

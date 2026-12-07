@@ -8,8 +8,8 @@ RAGAS 0.4.3의 Faithfulness·Answer Relevancy와 같은 계산이에요. 판정 
 
 순서
   0) 서버에서 답변 만들기 (배포와 같은 코드·DB·LLM, 문맥까지 저장됨. /chat 응답엔 근거 제목만 와서 이걸 써요)
-       BACKEND_DIR=<backend 폴더> EVAL_GOLDEN=persona python scripts/eval_golden.py generate --mode e2e --split test
-       BACKEND_DIR=<backend 폴더> EVAL_GOLDEN=persona python scripts/eval_golden.py score --run eval/golden/runs/<폴더>
+       BACKEND_DIR=<backend 폴더> CHAT_LOG_DB=false python scripts/eval_golden.py generate --mode e2e --split test
+       BACKEND_DIR=<backend 폴더> python scripts/eval_golden.py score --run eval/golden/runs/<폴더>
   1) 묶음 만들기
        python scripts/ragas_claude.py make --run eval/golden/runs/<폴더>
        → <폴더>/ragas_claude/batches/batch_01.md … (한 묶음 = Claude에 한 번 붙여넣을 글)
@@ -88,10 +88,8 @@ def run_dir(s: str) -> Path:
 
 
 def load_golden(run: Path, path: str | None) -> tuple[Path, dict]:
-    if path:
-        gp = Path(path)
-    else:   # eval_golden.py와 같은 규칙: 복합 페르소나 실행이면 persona_golden_set.json
-        gp = GOLDEN_DIR / ("persona/persona_golden_set.json" if "_persona_" in run.name else "golden_set.json")
+    # 기본은 복합 페르소나 골든셋 (예전 임직원 골든셋은 eval/golden/archive/employee/ 로 옮김)
+    gp = Path(path) if path else GOLDEN_DIR / "persona" / "persona_golden_set.json"
     if not gp.exists():
         sys.exit(f"골든셋 {gp} 가 없어요. --golden 으로 경로를 주세요")
     return gp, {it["id"]: it for it in json.loads(gp.read_text(encoding="utf-8"))["items"]}
@@ -386,7 +384,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("make", help="붙여넣기용 묶음 만들기")
     p.add_argument("--run", required=True, help="eval_golden.py generate 결과 폴더")
-    p.add_argument("--golden", help="골든셋 json (기본: 폴더 이름에 _persona_ 있으면 persona_golden_set.json)")
+    p.add_argument("--golden", help="골든셋 json (기본: persona/persona_golden_set.json)")
     p.add_argument("--types", default="일반", help="골든셋 유형, 쉼표로 (기본 일반)")
     p.add_argument("--ids", help="이 문항만, 쉼표로")
     p.add_argument("--limit", type=int)

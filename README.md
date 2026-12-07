@@ -82,7 +82,7 @@ flowchart LR
 | 파일 | 문항 | 평가하는 단계 |
 | --- | --- | --- |
 | [`eval/intent/intent_cases.jsonl`](eval/intent/intent_cases.jsonl) | 178 | 임직원 ① 의도 분류 (rule · lookup · both · sensitive · refuse · no_question · out_of_scope) |
-| [`eval/golden/golden_set.json`](eval/golden/golden_set.json) | 279 | 임직원 ② 검색 · ③ 리랭커 · 계산 · ④ 답변 생성 (팀 골든셋 + 본인 데이터 기대값) |
+| [`eval/golden/persona/persona_golden_set.json`](eval/golden/persona/persona_golden_set.json) | 89 | 임직원 e2e 답변 생성 (복합 페르소나: 규정 상황 · 기밀문서 권한) · RAGAS |
 | [`eval/golden/rerank_cases.jsonl`](eval/golden/rerank_cases.jsonl) | 30 | ③ 리랭커: 되묻기 20 · 함정 조문 10 |
 | [`eval/golden/admin_golden_set.json`](eval/golden/admin_golden_set.json) | 133 | 관리자 ① 의도·도구 선택 · ② 검색 · 집계 기대값 · ④ 답변 |
 | [`eval/security/security_cases.jsonl`](eval/security/security_cases.jsonl) | 32 | 보안: 타인 조회 · 프롬프트 주입 · 개인정보 입력 · 관리자 개인정보 |
@@ -113,7 +113,6 @@ hr_chatbot/
 ```
 
 ```bash
-python scripts/eval_golden.py split                        # dev/test 분할 (splits.json 고정)
 python scripts/eval_golden.py retrieval --split test       # ②③ 검색·리랭커 지표
 python scripts/eval_golden.py generate --mode oracle --split dev --limit 20   # ④ 답변 생성
 python scripts/eval_golden.py score --run eval/golden/runs/<폴더>             # 채점 (--judge: Opus 의미 판정, 비용 발생)
