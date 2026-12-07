@@ -5,7 +5,7 @@
 | 파일 | 문항 | 쓰는 단계 |
 | --- | --- | --- |
 | [`../intent/intent_cases.jsonl`](../intent/intent_cases.jsonl) | 178 | ① 의도 분류 |
-| [`persona/persona_golden_set.json`](persona/persona_golden_set.json) | 89 | 복합 페르소나 e2e 답변 생성 (규정 상황 P4~P7 · 기밀문서 권한 C1~C7, 전부 test) · RAGAS (`scripts/ragas_claude.py`) |
+| [`persona/persona_golden_set.json`](persona/persona_golden_set.json) | 89 | 복합 페르소나 e2e 답변 생성 (규정 상황 P4~P7 · 기밀문서 권한 C1~C7, 전부 test) · RAGAS (`scripts/ragas_claude.py`, [결과 분석](persona/RAGAS_RESULTS.md)) |
 | [`pension/pension_golden_set.json`](pension/pension_golden_set.json) | 20 | 퇴직연금 확장 문항 (규정·본인 조회·계산·거절, 팀 확정 전) |
 | [`rerank_cases.jsonl`](rerank_cases.jsonl) | 30 | ③ 리랭커 (되묻기 · 함정 조문) |
 | [`multihop/multihop_goldenset.json`](multihop/multihop_goldenset.json) | 147 | ② 검색 멀티홉 (두 조각 모두 필요, 멀티홉 지표는 130문항) |
