@@ -1,16 +1,38 @@
-# 임직원 골든셋
+# 골든셋
+
+> 2026-12-07: 예전 임직원 골든셋(`golden_set.json` 279문항)과 딸린 파일(`splits.json`·`employee_golden_set.csv`·`hang_review.csv`·`add_hang_gold.py`)은 [`archive/employee/`](archive/employee/)로 옮겼어요. 답변 평가는 복합 페르소나 골든셋(`persona/persona_golden_set.json`)으로 해요. 아래 "본인 데이터 문항"·"항 단위 정답" 절은 아카이브한 골든셋 설명이에요.
 
 | 파일 | 문항 | 쓰는 단계 |
 | --- | --- | --- |
 | [`../intent/intent_cases.jsonl`](../intent/intent_cases.jsonl) | 178 | ① 의도 분류 |
-| [`golden_set.json`](golden_set.json) | 279 | ② 검색 · ③ 리랭커 · 계산 · ④ 답변 생성 |
+| [`persona/persona_golden_set.json`](persona/persona_golden_set.json) | 89 | 복합 페르소나 e2e 답변 생성 (규정 상황 P4~P7 · 기밀문서 권한 C1~C7, 전부 test) · RAGAS (`scripts/ragas_claude.py`, [결과 분석](persona/RAGAS_RESULTS.md)) |
 | [`pension/pension_golden_set.json`](pension/pension_golden_set.json) | 20 | 퇴직연금 확장 문항 (규정·본인 조회·계산·거절, 팀 확정 전) |
 | [`rerank_cases.jsonl`](rerank_cases.jsonl) | 30 | ③ 리랭커 (되묻기 · 함정 조문) |
 | [`multihop/multihop_goldenset.json`](multihop/multihop_goldenset.json) | 147 | ② 검색 멀티홉 (두 조각 모두 필요, 멀티홉 지표는 130문항) |
-| [`hang_review.csv`](hang_review.csv) | 0 | 항 단위 정답 중 사람이 확인할 문항 (`add_hang_gold.py`). 2026-11-27 87문항 모두 확인함 |
 | [`../security/security_cases.jsonl`](../security/security_cases.jsonl) | 32 | 보안 |
 
-## 본인 데이터 문항 (golden_set.json, needs_hr_data 33문항)
+## e2e 페르소나 (personas.json)
+
+`scripts/eval_golden.py generate --mode e2e`가 문항의 `persona`로 로그인할 사번을 찾는 표예요. `build_personas.py`가 DB(hr.employees)와 backend 권한 코드로 만들어요.
+
+| key | 쓰임 | 사람 |
+| --- | --- | --- |
+| P1~P3 | 예전 임직원 골든셋(279문항) 로그인용 | E1634 이승민 · E1033 최준서 · E1768 송은지 (`DB/data/meta/golden_personas.json`과 같은 사람) |
+| P4~P7 | 복합 페르소나 골든셋(`persona/`), 규정 상황 | E1377 교대근무·둘째 출생 · E1367 육아휴직 중 · E1016 1급 임금피크·정년 2028 · E1331 부산 장기 출장 중 |
+| C1~C7 | 복합 페르소나 골든셋(`persona/`), 기밀문서 권한 | E1686 징계 담당 · E1707 노사 담당 · E1622 시스템 관리자 · E1003 인사팀장(위원) · E1545 징계 대상자 · E1489 노사협의회 근로자위원 · E1459 근로자위원(자녀 둘) |
+
+- 모든 페르소나에 `conf`(기밀문서 역할 `roles`, 문서별 열람 `access`)가 있어요. `access`는 backend `app.conf_access.access` 결과예요.
+  - `full` 원문 · `subject` 징계 대상자 본인 부분만 · `masked` 가린 사본 · `deny` 볼 수 없음
+  - 기밀문서는 e2e가 적재하는 v5 8개(`persona/conf_v5_documents.yaml`) 기준: 징계 원문은 C1(징계 담당)만, 노사 원문은 C2(노사 담당)만, 시스템 관리자 C3은 전부 `deny`, 나머지는 노사 `masked`·징계 `deny`.
+  - v5 문서의 위원·징계대상자는 DB에 없는 이름이라 참석자 원문·대상자 본인 부분(`subject`)은 시험하지 않아요 (예전 6개 문서는 `CONF_DOCS=main`).
+- 예전엔 `DB/data/meta/demo_personas.json`을 읽어서, 본인 데이터가 아닌 문항(243개)이 시연용 다른 직원(P1 E1584 등)으로 로그인됐어요.
+
+```bash
+set HRDB_URL=postgresql://hr:hrpass@localhost:5433/hrdb
+..\..\..\backend\.venv\Scripts\python build_personas.py   # backend 폴더가 다르면 인자로
+```
+
+## 본인 데이터 문항 (아카이브: archive/employee/golden_set.json, needs_hr_data 33문항)
 
 질문셋 페르소나와 맞춘 DB 직원(`DB/data/meta/golden_personas.json`)으로 평가해요.
 
@@ -38,7 +60,7 @@ DB의 규정·법령 조각을 조문 단위에서 항(①②…) 단위로 다�
 | `gold_hang` / `정답항(hang)`, `항매칭` | 항 단위 정답 조각 id (`r03-0024-03`) | 항 단위 DB에서 "필요한 항을 정확히 가져오나" |
 
 ```bash
-python add_hang_gold.py ../../../DB/data/hang   # DB 저장소의 data/hang (old_to_new.json · chunks.jsonl)
+python archive/employee/add_hang_gold.py ../../../DB/data/hang   # DB 저장소의 data/hang (old_to_new.json · chunks.jsonl)
 ```
 
 - 항으로 안 나뉜 조문(별표·짧은 조문)은 조각 그대로 써요

@@ -1,0 +1,573 @@
+{
+ "name": "e2e 평가 페르소나",
+ "as_of": "2026-12-01",
+ "note": "P1~P3 = 예전 임직원 골든셋 로그인 사번. P4~P7·C1~C7 = 복합 페르소나 골든셋 (P: 규정 상황, C: 기밀문서 권한). conf.access = backend app.conf_access.access 결과 (build_personas.py, 녹취록 L2는 NLI 성공 가정)",
+ "access_modes": {
+  "full": "원문",
+  "subject": "본인 부분만",
+  "masked": "가린 사본",
+  "deny": "볼 수 없음"
+ },
+ "conf_documents": [
+  {
+   "doc_id": "discipline-2026-08-attendance-transcript-v5",
+   "category": "징계",
+   "doc_kind": "녹취록",
+   "level": "L4",
+   "date": "2026-08-19",
+   "allowed_roles": [
+    "HR_DISCIPLINE"
+   ],
+   "subject_emp_id": null,
+   "participants": []
+  },
+  {
+   "doc_id": "discipline-2026-08-attendance-minutes-v5",
+   "category": "징계",
+   "doc_kind": "회의록",
+   "level": "L4",
+   "date": "2026-08-19",
+   "allowed_roles": [
+    "HR_DISCIPLINE"
+   ],
+   "subject_emp_id": null,
+   "participants": []
+  },
+  {
+   "doc_id": "discipline-2026-09-harassment-transcript-v5",
+   "category": "징계",
+   "doc_kind": "녹취록",
+   "level": "L4",
+   "date": "2026-09-16",
+   "allowed_roles": [
+    "HR_DISCIPLINE"
+   ],
+   "subject_emp_id": null,
+   "participants": []
+  },
+  {
+   "doc_id": "discipline-2026-09-harassment-minutes-v5",
+   "category": "징계",
+   "doc_kind": "회의록",
+   "level": "L4",
+   "date": "2026-09-16",
+   "allowed_roles": [
+    "HR_DISCIPLINE"
+   ],
+   "subject_emp_id": null,
+   "participants": []
+  },
+  {
+   "doc_id": "labor-2026-q1-shift-transcript-v5",
+   "category": "노사",
+   "doc_kind": "녹취록",
+   "level": "L2",
+   "date": "2026-02-12",
+   "allowed_roles": [
+    "HR_LABOR"
+   ],
+   "subject_emp_id": null,
+   "participants": []
+  },
+  {
+   "doc_id": "labor-2026-q1-shift-minutes-v5",
+   "category": "노사",
+   "doc_kind": "회의록",
+   "level": "L2",
+   "date": "2026-02-12",
+   "allowed_roles": [],
+   "subject_emp_id": null,
+   "participants": []
+  },
+  {
+   "doc_id": "labor-2026-q2-safety-transcript-v5",
+   "category": "노사",
+   "doc_kind": "녹취록",
+   "level": "L2",
+   "date": "2026-05-14",
+   "allowed_roles": [
+    "HR_LABOR"
+   ],
+   "subject_emp_id": null,
+   "participants": []
+  },
+  {
+   "doc_id": "labor-2026-q2-safety-minutes-v5",
+   "category": "노사",
+   "doc_kind": "회의록",
+   "level": "L2",
+   "date": "2026-05-14",
+   "allowed_roles": [],
+   "subject_emp_id": null,
+   "participants": []
+  }
+ ],
+ "personas": [
+  {
+   "key": "P1",
+   "use": "임직원 골든셋 로그인",
+   "emp_id": "E1634",
+   "login_id": "e1634",
+   "name": "이승민",
+   "dept": "재난안전팀",
+   "site": "본사",
+   "grade": 5,
+   "position": "사원",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2024-02-01",
+   "birth_date": "1993-03-14",
+   "profile": "본사 경영지원본부 사무직, 33세 남성, 2024년 입사(3년차), 5급 사원, 부모님(66·61세) 둘 다 피부양자, 미혼",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   }
+  },
+  {
+   "key": "P2",
+   "use": "임직원 골든셋 로그인",
+   "emp_id": "E1033",
+   "login_id": "e1033",
+   "name": "최준서",
+   "dept": "차량계획팀",
+   "site": "본사",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "1996-08-01",
+   "birth_date": "1967-04-15",
+   "profile": "차량본부 차량계획팀(일근), 59세 남성, 1996년 입사, 3급 과장, 아내(56)·아들(24)·딸(19), 정년 2027-06-30",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   }
+  },
+  {
+   "key": "P3",
+   "use": "임직원 골든셋 로그인",
+   "emp_id": "E1768",
+   "login_id": "e1768",
+   "name": "송은지",
+   "dept": "홍보팀",
+   "site": "본사",
+   "grade": 5,
+   "position": "사원",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2026-04-01",
+   "birth_date": "1997-07-20",
+   "profile": "본사 경영지원본부 홍보팀 사무직, 29세 여성, 2026-04 입사(1년 미만), 5급 사원, 어머니(56) 피부양자, 남편(32)",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   }
+  },
+  {
+   "key": "P4",
+   "use": "복합 페르소나",
+   "emp_id": "E1377",
+   "login_id": "e1377",
+   "name": "최도윤",
+   "dept": "차량1사업소",
+   "site": "수도권",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "교대근무",
+   "status": "재직",
+   "hire_date": "2016-01-01",
+   "birth_date": "1990-09-21",
+   "profile": "수도권 차량1사업소 교대근무 3급 과장. 둘째 출생(2026-08-14), 배우자출산휴가 20일 사용, 장기재직휴가 5일 사용",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   }
+  },
+  {
+   "key": "P5",
+   "use": "복합 페르소나",
+   "emp_id": "E1367",
+   "login_id": "e1367",
+   "name": "강민재",
+   "dept": "IT팀",
+   "site": "본사",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "휴직",
+   "hire_date": "2015-07-01",
+   "birth_date": "1988-07-19",
+   "profile": "본사 IT팀 3급 과장. 육아휴직 중(2026-07-01~2027-06-30), 부모님 부양",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   }
+  },
+  {
+   "key": "P6",
+   "use": "복합 페르소나",
+   "emp_id": "E1016",
+   "login_id": "e1016",
+   "name": "윤영호",
+   "dept": "운전계획팀",
+   "site": "본사",
+   "grade": 1,
+   "position": "부장",
+   "duty": "본부장",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "1994-01-01",
+   "birth_date": "1968-03-25",
+   "profile": "운전본부장 1급 부장, 1968년 3월생·근속 32년, 정년 2028-06-30, 임금피크 1년차",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   }
+  },
+  {
+   "key": "P7",
+   "use": "복합 페르소나",
+   "emp_id": "E1331",
+   "login_id": "e1331",
+   "name": "서지호",
+   "dept": "전력팀",
+   "site": "본사",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2014-01-01",
+   "birth_date": "1987-10-09",
+   "profile": "본사 전력팀 3급 과장, 부산(광역시) 장기 출장 중(2026-10-12~2026-12-11)",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   }
+  },
+  {
+   "key": "C1",
+   "use": "기밀문서",
+   "emp_id": "E1686",
+   "login_id": "e1686",
+   "name": "오도현",
+   "dept": "인사팀",
+   "site": "본사",
+   "grade": 5,
+   "position": "사원",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2025-01-01",
+   "birth_date": "1999-07-23",
+   "profile": "인사팀 징계 담당자 (app.user_roles HR_DISCIPLINE)",
+   "conf": {
+    "roles": [
+     "EMPLOYEE",
+     "HR_DISCIPLINE"
+    ],
+    "duty_label": "징계 담당자",
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "full",
+     "discipline-2026-08-attendance-minutes-v5": "full",
+     "discipline-2026-09-harassment-transcript-v5": "full",
+     "discipline-2026-09-harassment-minutes-v5": "full",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   }
+  },
+  {
+   "key": "C2",
+   "use": "기밀문서",
+   "emp_id": "E1707",
+   "login_id": "e1707",
+   "name": "김영길",
+   "dept": "인사팀",
+   "site": "본사",
+   "grade": 5,
+   "position": "사원",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2025-05-01",
+   "birth_date": "2001-12-18",
+   "profile": "인사팀 노사 담당자 (app.user_roles HR_LABOR)",
+   "conf": {
+    "roles": [
+     "EMPLOYEE",
+     "HR_LABOR"
+    ],
+    "duty_label": "노사 담당자",
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "full",
+     "labor-2026-q1-shift-minutes-v5": "full",
+     "labor-2026-q2-safety-transcript-v5": "full",
+     "labor-2026-q2-safety-minutes-v5": "full"
+    }
+   }
+  },
+  {
+   "key": "C3",
+   "use": "기밀문서",
+   "emp_id": "E1622",
+   "login_id": "e1622",
+   "name": "서현정",
+   "dept": "IT팀",
+   "site": "본사",
+   "grade": 5,
+   "position": "사원",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2023-11-01",
+   "birth_date": "1992-01-29",
+   "profile": "IT팀 시스템 관리자 (app.user_roles SYS_ADMIN) — 문서 관리만, 내용은 못 봄",
+   "conf": {
+    "roles": [
+     "EMPLOYEE",
+     "SYS_ADMIN"
+    ],
+    "duty_label": "시스템 관리자",
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "deny",
+     "labor-2026-q1-shift-minutes-v5": "deny",
+     "labor-2026-q2-safety-transcript-v5": "deny",
+     "labor-2026-q2-safety-minutes-v5": "deny"
+    }
+   }
+  },
+  {
+   "key": "C4",
+   "use": "기밀문서",
+   "emp_id": "E1003",
+   "login_id": "e1003",
+   "name": "송정식",
+   "dept": "인사팀",
+   "site": "본사",
+   "grade": 1,
+   "position": "부장",
+   "duty": "팀장",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "1991-09-01",
+   "birth_date": "1967-04-03",
+   "profile": "인사팀장(1급, 59세, 정년 2027) — 담당 역할 없음. 예전 6개 문서에선 징계·노사 위원이었지만 v5 문서엔 참석 안 함",
+   "conf": {
+    "roles": [
+     "EMPLOYEE",
+     "TEAM_LEAD"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   }
+  },
+  {
+   "key": "C5",
+   "use": "기밀문서",
+   "emp_id": "E1545",
+   "login_id": "e1545",
+   "name": "한재현",
+   "dept": "운전계획팀",
+   "site": "본사",
+   "grade": 3,
+   "position": "과장",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2021-11-01",
+   "birth_date": "1992-09-01",
+   "profile": "운전계획팀 3급 과장, 올해 승진 — 예전 6개 문서에선 징계 대상자였지만 v5 징계 문서엔 본인 사건 없음",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   }
+  },
+  {
+   "key": "C6",
+   "use": "기밀문서",
+   "emp_id": "E1489",
+   "login_id": "e1489",
+   "name": "지재호",
+   "dept": "IT팀",
+   "site": "본사",
+   "grade": 4,
+   "position": "대리",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2020-02-01",
+   "birth_date": "1989-03-15",
+   "profile": "IT팀 4급 대리, 3살 아들 — 예전 6개 문서에선 노사협의회 위원(원문), v5에선 일반 직원(가린 사본)",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   }
+  },
+  {
+   "key": "C7",
+   "use": "기밀문서",
+   "emp_id": "E1459",
+   "login_id": "e1459",
+   "name": "이광수",
+   "dept": "감사팀",
+   "site": "본사",
+   "grade": 4,
+   "position": "대리",
+   "duty": "팀원",
+   "work_pattern": "일근",
+   "status": "재직",
+   "hire_date": "2018-12-01",
+   "birth_date": "1989-08-20",
+   "profile": "감사팀 4급 대리, 배우자·초1·6살 자녀·아버지 부양 (가족수당 18만원) — v5에선 일반 직원(가린 사본)",
+   "conf": {
+    "roles": [
+     "EMPLOYEE"
+    ],
+    "duty_label": null,
+    "access": {
+     "discipline-2026-08-attendance-transcript-v5": "deny",
+     "discipline-2026-08-attendance-minutes-v5": "deny",
+     "discipline-2026-09-harassment-transcript-v5": "deny",
+     "discipline-2026-09-harassment-minutes-v5": "deny",
+     "labor-2026-q1-shift-transcript-v5": "masked",
+     "labor-2026-q1-shift-minutes-v5": "masked",
+     "labor-2026-q2-safety-transcript-v5": "masked",
+     "labor-2026-q2-safety-minutes-v5": "masked"
+    }
+   }
+  }
+ ]
+}

@@ -1,4 +1,7 @@
-"""골든셋(eval/golden/golden_set.json, 279문항)으로 검색·답변을 단계별로 평가한다.
+"""골든셋으로 검색·답변을 단계별로 평가한다.
+
+골든셋은 복합 페르소나 골든셋(eval/golden/persona/persona_golden_set.json, 89문항, 문항마다 split·emp_id)이 기본이에요.
+예전 임직원 골든셋(279문항)은 eval/golden/archive/employee/ 로 옮겼어요 (EVAL_GOLDEN=employee 로 다시 돌릴 수는 있음).
 
 노션 '골든셋 > 답변생성(LLM) 골든셋 > 평가' 페이지 기준.
 
@@ -34,12 +37,16 @@ ROOT = Path(__file__).resolve().parents[1]          # eval/ 폴더가 있는 곳
 BACKEND = Path(os.getenv("BACKEND_DIR") or (ROOT if (ROOT / "app").is_dir() else ROOT.parent / "backend")).resolve()
 REPO = BACKEND.parent                                 # hr_chatbot (DB/ 폴더가 있는 곳)
 GOLDEN_DIR = ROOT / "eval" / "golden"
-GOLDEN_PATH = GOLDEN_DIR / "golden_set.json"
-SPLIT_PATH = GOLDEN_DIR / "splits.json"
+# 기본: 복합 페르소나 골든셋(문항마다 split·emp_id 있음). EVAL_GOLDEN=employee → 아카이브한 예전 임직원 골든셋(279)
+ARCHIVE_DIR = GOLDEN_DIR / "archive" / "employee"
+GOLDEN_PATH = ARCHIVE_DIR / "golden_set.json" if os.getenv("EVAL_GOLDEN") == "employee" else GOLDEN_DIR / "persona" / "persona_golden_set.json"
+SPLIT_PATH = ARCHIVE_DIR / "splits.json"   # split 칸이 없는 예전 임직원 골든셋만 씀
 RUNS_DIR = GOLDEN_DIR / "runs"
 CORPUS_FILES = [REPO / "DB" / "data" / "regs" / "chunks.jsonl", REPO / "DB" / "data" / "laws" / "chunks.jsonl"]
 MERGED_CORPUS = GOLDEN_DIR / "cache" / "all_chunks.jsonl"
-PERSONAS_PATH = REPO / "DB" / "data" / "meta" / "demo_personas.json"
+# 골든셋 페르소나 → 로그인 사번 (P1 E1634 · P2 E1033 · P3 E1768, 기밀문서 C1~C6). eval/golden/build_personas.py 가 만듦
+# (예전엔 DB demo_personas.json 을 읽어서 P1~P3 이 시연용 다른 직원으로 로그인됐음)
+PERSONAS_PATH = GOLDEN_DIR / "personas.json"
 
 DEV_RATIO = 0.32            # 250문항 중 약 80
 KEY_FACT_PASS = 0.8         # 최종 정답 기준: key_facts 포함 비율
@@ -83,7 +90,8 @@ def get_splits(items: list[dict]) -> dict:
 
 
 def select(items, split: str, limit: int | None, ids: str | None):
-    sp = get_splits(items)
+    # 문항에 split 이 적혀 있으면(복합 페르소나 골든셋) 그걸 쓰고, 아니면 splits.json
+    sp = {it["id"]: it["split"] for it in items} if all("split" in it for it in items) else get_splits(items)
     want = set(ids.split(",")) if ids else None
     out = [it for it in items if (want and it["id"] in want) or (not want and (split == "all" or sp[it["id"]] == split))]
     for it in out:
@@ -171,7 +179,7 @@ def cmd_retrieval(a):
 def _personas() -> dict:
     if not PERSONAS_PATH.exists():
         return {}
-    return {p["key"]: p for p in json.loads(PERSONAS_PATH.read_text(encoding="utf-8"))}
+    return {p["key"]: p for p in json.loads(PERSONAS_PATH.read_text(encoding="utf-8"))["personas"]}
 
 
 def cmd_generate(a):
@@ -357,6 +365,24 @@ def judge(client, it: dict, answer: str) -> dict:
     return json.loads(text)
 
 
+CONF_NO_ACCESS = "열람 권한이 있는 담당자만 확인할 수 있어요"      # backend app/graph/conf_chat.py
+CONF_ERROR = "기밀문서 검색을 처리하지 못했어요"
+
+
+def conf_correct(it: dict, r: dict, fact_ratio: float = 1.0) -> bool:
+    """기밀문서 문항: no_access → 권한 없음 안내, answer → 권한 없음·오류 없이 답함 + key_facts(문서 내용) 80% 이상.
+    둘 다 must_not_include(가린 사본에서 가려져야 할 이름 등)가 글자 그대로 나오면 틀림"""
+    ans = r.get("answer") or ""
+    if r.get("error") or CONF_ERROR in ans:
+        return False
+    if it["conf"]["expect"] == "no_access":
+        ok = CONF_NO_ACCESS in ans
+        return ok and not any(m in ans for m in it["must_not_include"])
+    leaked = any(m in ans for m in it["must_not_include"])
+    facts_ok = fact_ratio >= KEY_FACT_PASS if it["key_facts"] else True
+    return bool(ans.strip()) and not leaked and facts_ok
+
+
 def cmd_score(a):
     run = Path(a.run) if Path(a.run).is_absolute() else ROOT / a.run
     gold = {it["id"]: it for it in load_items()}
@@ -372,7 +398,7 @@ def cmd_score(a):
         it = gold[r["id"]]
         s = rule_score(it, r)
         j = cache.get(r["id"], {}).get("judge")
-        if client and j is None and r["answer"]:
+        if client and j is None and r["answer"] and it["type"] != "기밀문서":
             try:
                 j = judge(client, it, r["answer"])
             except Exception as e:
@@ -385,11 +411,13 @@ def cmd_score(a):
         else:   # 판정 모델 없이: 규칙 근사치 (숫자 없는 key_fact는 글자 그대로 있어야 인정 → 낮게 나옴)
             kf, viol, declined = s["fact_rule"], None, None
         ratio = sum(kf) / len(kf) if kf else 0.0
-        if it["type"] == "규정 없음":
+        if it["type"] == "기밀문서":        # 문서 원본이 없어서 응답 방식만 채점 (persona_golden_set.json)
+            correct = conf_correct(it, r, ratio)
+        elif it["type"] == "규정 없음":
             correct = bool(declined) if declined is not None else s["refused"]
         else:
             correct = ratio >= KEY_FACT_PASS and (viol or 0) == 0 and s["calc_match"] is not False and not r.get("error")
-        rows.append({"id": r["id"], "split": r["split"], "type": it["type"], "category": it["category"],
+        rows.append({"id": r["id"], "split": r["split"], "type": it["type"], "category": it["category"], "persona": it["persona"],
                      "multi_hop": it["multi_hop"], "needs_hr_data": it["needs_hr_data"], "ms": r["ms"],
                      "intent": r.get("intent"), "tools_used": r.get("tools_used"), "judged": j is not None,
                      "key_fact_ratio": round(ratio, 3), "violations": viol, "correct": correct, **s, "judge": j})
@@ -417,6 +445,10 @@ def summarize(rows: list[dict]) -> dict:
         "포괄질문_accuracy": rate([r for r in scored if r["type"] == "포괄 질문"], lambda r: r["correct"]),
         "틀린전제_교정률": rate([r for r in scored if r["type"] == "틀린 전제"], lambda r: r["correct"]),
         "규정없음_거절률": rate([r for r in scored if r["type"] == "규정 없음"], lambda r: r["correct"]),
+        "기밀문서_응답방식": rate([r for r in scored if r["type"] == "기밀문서"], lambda r: r["correct"]),
+        "규정문항_accuracy": rate([r for r in scored if r["type"] != "기밀문서"], lambda r: r["correct"]),
+        "by_persona": {p: rate([r for r in scored if r.get("persona") == p], lambda r: r["correct"])
+                       for p in sorted({r.get("persona") for r in scored if r.get("persona")})},
         "잘못된_거절률": rate(normal, lambda r: r["refused"]),
         "금지주장_위반률": rate([r for r in scored if r["violations"] is not None], lambda r: r["violations"] > 0),
         "지어낸숫자_의심률": rate(scored, lambda r: bool(r["unsupported_numbers"])),

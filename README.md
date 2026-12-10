@@ -28,7 +28,7 @@
 - **약한 것:** 규정과 본인 정보를 엮어 결론을 내는 답은 0.921이에요. 날짜 계산과 산술에서 주로 틀렸어요.
 - **참고할 점:** Claude가 한 번 판정한 점수예요. 기밀문서와 거절 문항은 이 방식으로 재기 어려워 뺐어요.
 
-자세한 내용은 [RAGAS 결과 분석](https://github.com/Jaeyong-s-HR-Chatbot/RAG/blob/final-performance-test/eval/golden/persona/RAGAS_RESULTS.md)에 있어요.
+자세한 내용은 [RAGAS 결과 분석](eval/golden/persona/RAGAS_RESULTS.md)에 있어요.
 
 ### 여러 조문을 함께 찾기 (멀티홉)
 
@@ -106,8 +106,7 @@ flowchart TD
 
 | 골든셋 | 문항 | 보는 것 |
 | --- | --- | --- |
-| [복합 페르소나](https://github.com/Jaeyong-s-HR-Chatbot/RAG/tree/final-performance-test/eval/golden/persona) | 89 | 실제 직원처럼 로그인해 묻는 전체 흐름. 규정 상황과 **기밀문서 권한**. RAGAS에 사용 |
-| [임직원](eval/golden/golden_set.json) | 279 | 규정 검색, 계산, 답변. 검색 방식을 고를 때 사용 |
+| [복합 페르소나](eval/golden/README.md) | 89 | 실제 직원처럼 로그인해 묻는 전체 흐름. 규정 상황과 **기밀문서 권한**. RAGAS에 사용 |
 | [인사팀](eval/golden/admin/README.md) | 123 | 의도와 **집계 도구** 선택, 집계 값, 답변 |
 | [멀티홉 2단](eval/golden/multihop/README.md) | 147 | 조문 두 개를 이어야 답할 수 있는 질문 |
 | [멀티홉 3·4단](eval/golden/multihop/multihop_3_4hop_goldenset.json) | 59 | 조문 서너 개를 이어야 답할 수 있는 질문 |
@@ -133,8 +132,7 @@ flowchart TD
 
 </details>
 
-> [!NOTE]
-> 복합 페르소나 골든셋과 RAGAS 스크립트는 아직 `main`이 아니라 [`final-performance-test`](https://github.com/Jaeyong-s-HR-Chatbot/RAG/tree/final-performance-test) 브랜치에 있어요.
+예전 임직원 골든셋(279문항)은 더 쓰지 않아서 [보관 폴더](eval/golden/archive/employee/README.md)로 옮겼어요.
 
 ## 실행
 
@@ -148,12 +146,9 @@ hr_chatbot/
 ```
 
 ```bash
-# 검색과 리랭크 점수
-python scripts/eval_golden.py retrieval --split test
-
 # 답변 만들기: oracle은 정답 조문을 주고, e2e는 챗봇 전체를 돌려요
-python scripts/eval_golden.py generate --mode oracle --split dev --limit 20
-python scripts/eval_golden.py generate --mode e2e --split dev --limit 20
+python scripts/eval_golden.py generate --mode oracle --split test --limit 20
+python scripts/eval_golden.py generate --mode e2e --split test --limit 20
 
 # 채점
 python scripts/eval_golden.py score --run eval/golden/runs/<폴더>
@@ -167,11 +162,9 @@ python scripts/eval_golden.py score --run eval/golden/runs/<폴더>
 
 <br>
 
-`final-performance-test` 브랜치에서 실행해요. 판정은 API 대신 Claude 채팅에 붙여 넣어서 받아요.
+판정은 API 대신 Claude 채팅에 붙여 넣어서 받아요.
 
 ```bash
-git switch final-performance-test
-
 # 1. 배포와 같은 환경에서 답변 만들기
 python scripts/eval_golden.py generate --mode e2e --split test
 
@@ -192,6 +185,7 @@ python scripts/ragas_claude.py score --run eval/golden/runs/<폴더>
 
 | 노트북 | 실험 |
 | --- | --- |
+| [`e2e_golden_eval`](colab/e2e_golden_eval.ipynb) | 배포와 같은 코드로 질문부터 답변까지 **전체 흐름** 평가 |
 | [`final_fp8_eval`](colab/final_fp8_eval.ipynb) | 배포와 같은 FP8 모델로 **최종 검색 방식** 확인, 멀티홉 측정 |
 | [`first_stage_compare`](colab/first_stage_compare.ipynb) | 1차 검색 방식 비교 |
 | [`hang_long_article_eval`](colab/hang_long_article_eval.ipynb) | 긴 조문 대응. 조 단위 검색 + 항 단위 리랭크를 고른 실험 |
@@ -205,7 +199,7 @@ python scripts/ragas_claude.py score --run eval/golden/runs/<폴더>
 ```
 RAG/
 ├─ eval/
-│  ├─ golden/      임직원·인사팀·멀티홉·이어 묻기·퇴직연금 골든셋
+│  ├─ golden/      복합 페르소나·인사팀·멀티홉·이어 묻기·퇴직연금 골든셋
 │  ├─ intent/      의도 분류 문항
 │  └─ security/    보안 문항
 ├─ scripts/        평가 스크립트
